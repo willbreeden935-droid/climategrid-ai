@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClimateGrid AI</title>
+<meta name="claude:search" content="ClimateGrid AI is an interactive planning tool that shows how a hotter climate changes electricity demand and which mix of power plants, batteries, efficiency and flexible demand can keep the lights on at the lowest cost and carbon. People pick a year, a climate scenario and a growth rate, compare four planning strategies, explore a world map, check carbon payback and test their own load data. It looks like a clean data newsroom page with a deep green header, charts and plain-language explanations.">
+<script type="application/json" id="claude-artifacts-manifest">{"desktop":{"uses":[]}}</script>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050b14"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070d17);--bg2:light-dark(#f4f6fa,#0b1320);--ink:light-dark(#0f1219,#e9eef5);--mut:light-dark(#4b5563,#9aa7b8);--line:light-dark(#e3e6ed,#1c2738);--card:light-dark(#ffffff,#0e1828);
+--night:#050b14;--g2:light-dark(#137a86,#4cc3c9);--teal:#1f7a8c;--lime:#ffd48a;--coral:#ff6f59;--amber:#f2bd3b;--sun:light-dark(#c98a00,#f2bd3b);--blue:light-dark(#2f6fb0,#7fb3ea);--gray:light-dark(#8a96a6,#6b7a8f);
+--shadow:0 1px 2px rgba(15,18,25,.05),0 22px 48px -30px rgba(15,18,25,.4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0 0 .45em;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,68px)}h2{font-size:clamp(26px,3.4vw,40px)}h3{font-size:18.5px;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;font-weight:700;color:var(--amber)}
+p{margin:.3em 0 .8em;max-width:68ch}
+a{color:var(--g2)}
+.scroll,pre{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header.top{background:rgba(5,11,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid rgba(255,255,255,.08)}
+header.top .wrap{display:flex;align-items:center;gap:18px;min-height:64px}
+.brand{font:800 18px Manrope,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--amber),var(--coral));display:grid;place-items:center;box-shadow:0 8px 22px -8px rgba(255,111,89,.8)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav.tabs a{flex:none;color:#b9c5d6;text-decoration:none;padding:8px 13px;border-radius:999px;font-size:14.5px;font-weight:600}
+nav.tabs a:hover{color:#fff;background:rgba(255,255,255,.07)}
+nav.tabs a[aria-current=page]{background:#fff;color:#0f1219}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.mono,.figs b,.kpi b,.row .v,td.n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.hero{position:relative;background:var(--night);color:#fff;padding:84px 0 70px;overflow:hidden;isolation:isolate}
+.hero .bgimg{position:absolute;inset:0;background:url(img/warming.jpg) center/cover no-repeat;opacity:.85;z-index:-2}
+@media(prefers-reduced-motion:no-preference){.hero .bgimg{animation:drift 40s ease-in-out infinite alternate}}
+@keyframes drift{from{transform:scale(1.04) translateX(-1.5%)}to{transform:scale(1.12) translateX(1.5%)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,20,.96) 0%,rgba(5,11,20,.8) 42%,rgba(5,11,20,.25) 100%),linear-gradient(0deg,rgba(5,11,20,1) 0%,rgba(5,11,20,0) 30%);z-index:-1}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.hero p{color:#c9d4e3;font-size:clamp(16px,1.6vw,19px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--lime);background:rgba(255,212,138,.1);border:1px solid rgba(255,212,138,.3);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(242,189,59,.2)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin:-38px auto 0;position:relative;box-shadow:var(--shadow)}
+.figs div{background:var(--card);padding:22px 22px 18px}
+.figs b{display:block;font-size:clamp(26px,3vw,38px);font-weight:600;letter-spacing:-.03em;color:var(--coral);line-height:1.1}
+.figs span{font-size:14px;color:var(--mut);font-weight:600}
+.panel{background:rgba(10,20,35,.62);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px 22px;box-shadow:0 40px 90px -50px rgba(0,0,0,.8)}
+.panel .row{color:#dbe4ef}.panel .row .bar{background:rgba(255,255,255,.1)}
+.winbar{display:flex;gap:7px;align-items:center;margin:-4px 0 12px}.winbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.winbar span{font:500 12px "IBM Plex Mono",monospace;color:#8da0b8;margin-left:6px}
+section.view{display:none;padding:0 0 72px}section.view.on{display:block}
+.band{position:relative;background:var(--night);color:#fff;padding:56px 0 46px;margin:0 0 34px;overflow:hidden;isolation:isolate}
+.band:before{content:"";position:absolute;inset:auto 0 0 0;height:10px;background:url(img/stripes.png) center/100% 100% no-repeat;opacity:.95}
+.band:after{content:"";position:absolute;inset:0;background:radial-gradient(60% 120% at 85% 0%,rgba(31,122,140,.45),transparent 60%),radial-gradient(40% 80% at 100% 100%,rgba(255,111,89,.25),transparent 60%);z-index:-1}
+.band p{color:#c2cfdf;font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px;box-shadow:var(--shadow)}
+.note{font-size:14px;color:var(--mut)}
+.ctrl{display:flex;flex-wrap:wrap;gap:18px;align-items:end;margin:6px 0 20px}
+.ctrl label{display:grid;gap:6px;font-size:13.5px;font-weight:700;color:var(--mut)}
+select,input[type=number],input[type=text]{font:16px Manrope,sans-serif;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+input[type=range]{width:200px;accent-color:var(--coral);min-height:44px}
+.seg{display:inline-flex;gap:4px;padding:4px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;flex-wrap:wrap}
+.seg button{font:700 14.5px Manrope,sans-serif;border:0;background:transparent;color:var(--mut);padding:9px 16px;min-height:40px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+.btn{display:inline-flex;align-items:center;gap:8px;font:700 15px Manrope,sans-serif;border:1px solid transparent;border-radius:999px;background:var(--ink);color:var(--bg);padding:12px 22px;min-height:46px;cursor:pointer;text-decoration:none}
+.btn.hot{background:linear-gradient(135deg,var(--amber),var(--coral));color:#1a0f08;box-shadow:0 14px 30px -14px rgba(255,111,89,.9)}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.3)}
+.btn.alt{background:var(--bg2);color:var(--ink);border-color:var(--line)}
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .12s}.btn:hover{transform:translateY(-1px)}}
+.btn:disabled{opacity:.5;cursor:default}
+.rows{display:grid;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) minmax(0,6.5em);gap:12px;align-items:center;font-size:14.5px}
+.row .bar{height:14px;background:var(--bg2);border-radius:99px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:99px}
+.row .v{text-align:end;font-size:14px;font-weight:600}
+.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:8px 0 22px}
+.strat{border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:var(--card);color:var(--ink);text-align:start;cursor:pointer;font:14.5px/1.5 Manrope,sans-serif;box-shadow:var(--shadow)}
+.strat b{display:block;font:800 16.5px Manrope,sans-serif;letter-spacing:-.01em;margin-bottom:4px}
+.strat[aria-pressed=true]{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral),var(--shadow)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.kpi{background:var(--card);padding:18px 20px}
+.kpi.bad b{color:var(--coral)}
+.kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em}
+.kpi span{font-size:13.5px;color:var(--mut);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:start;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:13px}td.n,th.n{text-align:end}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--mut);font:12px Manrope,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:var(--mut);margin:4px 0}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tip{position:fixed;pointer-events:none;background:#0f1219;color:#fff;font-size:13.5px;padding:10px 12px;border-radius:12px;max-width:260px;z-index:9;display:none;box-shadow:var(--shadow)}
+.pill{display:inline-block;font-size:13px;padding:4px 12px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-weight:700}
+.pill.warn{background:var(--coral);border-color:var(--coral);color:#fff}
+.ai{border:1px solid var(--line);border-radius:20px;padding:22px;background:linear-gradient(160deg,var(--card),var(--bg2));box-shadow:var(--shadow);position:relative;overflow:hidden}
+.ai:before{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,111,89,.16),transparent 70%)}
+.ai output{display:block;white-space:pre-wrap;margin-top:12px;font-size:15.5px}
+details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700;min-height:32px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.step{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:26px 24px}
+.step .n{font:600 12.5px "IBM Plex Mono",monospace;color:var(--coral);letter-spacing:.08em;margin-bottom:12px}
+.ic{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,rgba(242,189,59,.2),rgba(255,111,89,.2));display:grid;place-items:center;margin-bottom:14px}
+.ic svg{width:21px;height:21px;stroke:var(--coral);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+a.card:hover{border-color:var(--coral)}
+.sec{padding:72px 0 0}
+.stripes{height:64px;border-radius:16px;background:url(img/stripes.png) center/100% 100% no-repeat;margin:14px 0 6px}
+footer{background:var(--night);color:#9aa7b8;padding:34px 0;font-size:14px}footer a{color:var(--lime)}
+.drop{border:2px dashed var(--line);border-radius:20px;padding:28px;text-align:center;background:var(--bg2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7em) minmax(0,1fr) minmax(0,5.5em)}.hero{padding:56px 0 64px}}
+@media(prefers-reduced-motion:no-preference){.row .bar i{transition:width .5s}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="#overview"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#1a0f08"/></svg></span>ClimateGrid AI</a>
+<nav class="tabs" aria-label="Pages">
+<a href="#overview">Overview</a><a href="#planner">Plan the grid</a><a href="#demand">Heat and demand</a><a href="#world">World map</a><a href="#tradeoffs">Tradeoffs</a><a href="#carbon">Carbon</a><a href="#avoided">Avoided costs</a><a href="#explain">Why this answer</a><a href="#workspace">Your data</a><a href="#watch">Data watch</a><a href="#method">Method</a>
+</nav></div></header>
+<div class="tip" id="tip" role="status"></div>
+
+<!-- OVERVIEW -->
+<section class="view" id="v-overview">
+<div class="hero"><div class="bgimg" role="img" aria-label="Map of projected warming by 2050 from NASA climate models"></div><canvas id="flow" aria-hidden="true"></canvas><div class="wrap grid">
+<div>
+<span class="eyebrow"><i></i>Texas grid case study · real data through <span id="o-thru">2026</span></span>
+<h1>A hotter planet. <em>Smarter</em> grids.</h1>
+<p id="o-sub">ClimateGrid AI learns how heat drives electricity use, projects it with NASA climate models, and searches for the cheapest, cleanest power system that still keeps the lights on during the hottest days.</p>
+<p style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn hot" href="#planner">Plan the grid →</a><a class="btn ghost" href="#demand">See the AI forecast</a><button class="btn ghost" id="install" hidden>Install desktop app</button></p>
+</div>
+<div class="panel"><div class="winbar"><i></i><i></i><i></i><span>optimizer · 2050 · SSP2-4.5 · +2%/yr</span></div><h3 style="color:#fff;margin-bottom:4px" id="o-title">Four ways to plan for 2050</h3><p class="note" style="color:#9fb0c6;margin-bottom:6px">Each plan must serve the same demand. Shorter bars are better.</p><div id="o-chart"></div></div>
+</div></div>
+<div class="wrap"><div class="figs" id="o-figs"></div>
+<div class="sec"><h2 style="max-width:20ch">From ten years of grid data to a plan you can <em style="color:var(--coral)">explain</em></h2><p class="note" style="font-size:16.5px">Every daily stripe below is one day of Texas weather, 2016 to 2025, blue for cold and red for heat. The AI learned how each of those days moved demand.</p><div class="stripes" role="img" aria-label="Daily maximum temperature stripes, Texas, 2016 to 2025"></div><div class="legend"><span>2016</span><span style="margin-left:auto">2025</span></div></div>
+<div class="sec" style="padding-top:36px"><div class="steps" id="o-steps"></div></div>
+<div class="sec"><h2>What you can do here</h2><div class="cols" id="o-links"></div></div>
+</div>
+</section>
+
+<!-- PLANNER -->
+<section class="view" id="v-planner">
+<div class="band"><div class="wrap"><h1>Plan the grid</h1><p>Pick a future and a planning approach. The optimizer (HiGHS) has already solved every combination on real Texas hourly data; you are browsing its answers.</p></div></div>
+<div class="wrap">
+<div class="ctrl">
+<label>Year<span class="seg" data-k="year"><button data-v="2035">2035</button><button data-v="2050">2050</button></span></label>
+<label>Climate<span class="seg" data-k="climate"><button data-v="none">Today's climate</button><button data-v="ssp245">Moderate warming</button><button data-v="ssp585">High emissions</button></span></label>
+<label>Demand growth per year<span class="seg" data-k="growth"><button data-v="0.01">1%</button><button data-v="0.02">2%</button><button data-v="0.03">3%</button></span></label>
+</div>
+<div class="strats" id="p-strats"></div>
+<div class="kpis" id="p-kpis"></div>
+<div class="cols" style="margin-top:22px">
+<div class="card"><h3>What gets built</h3><p class="note">New capacity added on top of today's Texas fleet (EIA‑860), in gigawatts.</p><div class="rows" id="p-build"></div></div>
+<div class="card"><h3>Where the electricity comes from</h3><p class="note">Yearly generation in the solved plan, terawatt-hours.</p><div class="rows" id="p-mix"></div></div>
+</div>
+<div class="card" style="margin-top:22px"><h3>All four strategies side by side</h3><div class="scroll"><table id="p-table"></table></div><p class="note" id="p-tnote"></p></div>
+<div class="ai" style="margin-top:22px"><h3>Explain this plan in plain English</h3><p class="note">Turns the numbers on this page into a plain-English summary. It never invents figures.</p><button class="btn" id="p-ai">Explain with AI</button><output id="p-ai-out"></output></div>
+</div>
+</section>
+
+<!-- DEMAND -->
+<section class="view" id="v-demand">
+<div class="band"><div class="wrap"><h1>Heat and demand</h1><p>How temperature drives Texas electricity use, how well the models predict days they never saw, and what NASA climate projections imply.</p></div></div>
+<div class="wrap">
+<div class="cols">
+<div class="card"><h3>Hot days push the grid hard</h3><p class="note">Modelled daily peak demand at each daily average temperature, weekday, 2025 economy. The curve bends up sharply above about 25 °C.</p><svg id="d-resp" height="260"></svg></div>
+<div class="card"><h3>Which inputs matter</h3><p class="note">Average share of each input in the gradient-boosting peak forecast (TreeSHAP attributions, 2024–2026 test days).</p><div class="rows" id="d-shap"></div></div>
+</div>
+<div class="card" style="margin-top:22px"><h3>Forecast check on unseen days</h3><p class="note">Models were trained on July 2015 to 2023 and tested on <span id="d-span"></span>. Grey is the observed daily peak; green is the gradient-boosting forecast.</p>
+<div class="legend"><span><i style="background:var(--gray)"></i>Observed</span><span><i style="background:var(--g2)"></i>AI forecast</span></div><svg id="d-val" height="260"></svg>
+<div class="scroll" style="margin-top:12px"><table id="d-metrics"></table></div><p class="note">Error = mean absolute percentage error. "Level adjusted" removes the year-to-year growth surprise so the score shows how well each model handles weather alone.</p></div>
+<div class="card" style="margin-top:22px"><h3>What climate change adds</h3>
+<div class="ctrl"><label>Scenario<select id="d-scen"><option value="ssp245">Moderate warming (SSP2‑4.5)</option><option value="ssp585">High emissions (SSP5‑8.5)</option></select></label><label>Economic growth per year <input type="range" id="d-gr" min="0" max="4" step="0.5" value="2"><span id="d-grv"></span></label></div>
+<div class="rows" id="d-clim"></div>
+<p class="note" id="d-climnote"></p>
+</div>
+</div>
+</section>
+
+<!-- WORLD -->
+<section class="view" id="v-world">
+<div class="band"><div class="wrap"><h1>World map</h1><p>A screening view of every country with enough data: how fast electricity demand is growing, how clean it is, and how much warming climate models project.</p></div></div>
+<div class="wrap">
+<div class="ctrl"><label>Show<span class="seg" data-k="wmetric"><button data-v="cagr10">Demand growth</button><button data-v="carbon_g_kwh">Carbon intensity</button><button data-v="dT">Projected warming</button><button data-v="per_capita_kwh">Use per person</button></span></label></div>
+<div class="card"><svg id="w-map" height="440" role="img" aria-label="World map"></svg><div id="w-key" class="legend"></div><p class="note" id="w-note"></p></div>
+<div class="cols" style="margin-top:22px"><div class="card"><h3 id="w-toph">Highest</h3><div class="rows" id="w-top"></div></div><div class="card"><h3>Find a country</h3><input type="text" id="w-q" placeholder="Type a country" aria-label="Country"><div id="w-one" style="margin-top:12px"></div></div></div>
+</div>
+</section>
+
+<!-- TRADEOFFS -->
+<section class="view" id="v-tradeoffs">
+<div class="band"><div class="wrap"><h1>Tradeoffs</h1><p>The cheapest plan is not the cleanest. Each dot is an optimized plan with a tighter carbon limit; the line shows the best cost you can get for each level of lifecycle emissions.</p></div></div>
+<div class="wrap">
+<div class="ctrl"><label>Year<span class="seg" data-k="pyear"><button data-v="2035">2035</button><button data-v="2050">2050</button></span></label></div>
+<div class="card"><div class="legend"><span><i style="background:var(--coral)"></i>Supply only</span><span><i style="background:var(--g2)"></i>With efficiency and flexible demand</span></div><svg id="t-par" height="320"></svg><p class="note">Moderate warming, 2% demand growth. Lifecycle emissions include fuel supply chains and the embodied carbon of new solar, wind and batteries.</p></div>
+<div class="card" style="margin-top:22px"><h3>Rank the four strategies by what you care about</h3><p class="note">Slide each priority. Scores are normalized across the four strategies for the scenario chosen in the planner.</p>
+<div class="ctrl" id="t-w"></div><div class="rows" id="t-rank"></div></div>
+</div>
+</section>
+
+<!-- CARBON -->
+<section class="view" id="v-carbon">
+<div class="band"><div class="wrap"><h1>Carbon, start to finish</h1><p>No power source is zero-carbon once you count mining, manufacturing, building and fuel supply. Here is the full count, and how fast clean projects pay back their construction carbon.</p></div></div>
+<div class="wrap">
+<div class="cols">
+<div class="card"><h3>Lifecycle emissions per unit of electricity</h3><p class="note">Grams CO₂‑equivalent per kWh, IPCC AR5 medians (gas peaker derived from combustion plus the same supply-chain share).</p><div class="rows" id="c-lca"></div></div>
+<div class="card"><h3>Texas grid is getting cleaner</h3><p class="note">Lifecycle carbon intensity of ERCOT generation by year, from EIA‑930 hourly generation and IPCC factors.</p><svg id="c-hist" height="230"></svg></div>
+</div>
+<div class="card" style="margin-top:22px"><h3>Carbon payback calculator</h3>
+<div class="ctrl"><label>Project<select id="c-tech"><option value="solar">100 MW solar farm</option><option value="wind">100 MW wind farm</option></select></label>
+<label>Grid gets cleaner by <input type="range" id="c-dec" min="0" max="8" step="0.5" value="3"><span id="c-decv"></span></label></div>
+<div class="kpis" id="c-kpis"></div><svg id="c-pay" height="240" style="margin-top:12px"></svg>
+<p class="note">Avoided emissions assume each MWh displaces the average ERCOT lifecycle intensity of 2025, which then falls by the chosen rate each year. Upfront carbon covers manufacturing and construction. Average (not marginal) displacement is a simplification.</p></div>
+</div>
+</section>
+
+<!-- AVOIDED -->
+<section class="view" id="v-avoided">
+<div class="band"><div class="wrap"><h1>Avoided costs</h1><p>Cutting peak demand with efficiency, demand response or virtual power plants can avoid or delay new power plants. Two ways to see it.</p></div></div>
+<div class="wrap">
+<div class="card"><h3>What the optimizer found</h3><p class="note">Same scenario as the planner. Supply-only plan versus the plan allowed to use efficiency and flexible demand.</p><div class="kpis" id="a-lp"></div></div>
+<div class="card" style="margin-top:22px"><h3>Quick calculator</h3>
+<div class="ctrl">
+<label>Peak reduction (MW)<input type="number" id="a-mw" value="1000" min="0" step="50"></label>
+<label>Instead of building<select id="a-alt"><option value="ocgt">Gas peaker</option><option value="ccgt">Gas combined cycle</option></select></label>
+<label>Delay new build by (years, 0 = avoid it)<input type="number" id="a-def" value="0" min="0" max="30"></label>
+<label>Discount rate (%)<input type="number" id="a-r" value="7" min="0" max="15" step="0.5"></label>
+</div>
+<div class="kpis" id="a-out"></div><p class="note" id="a-note"></p></div>
+</div>
+</section>
+
+<!-- EXPLAIN -->
+<section class="view" id="v-explain">
+<div class="band"><div class="wrap"><h1>Why this answer</h1><p>Every number traces back to data, a model and an assumption. This page opens the box for the plan chosen in the planner.</p></div></div>
+<div class="wrap"><p><span class="pill" id="x-sel"></span> <a href="#planner">Change the plan</a></p>
+<div class="cols" id="x-cards"></div>
+<div class="card" style="margin-top:22px"><h3>How sensitive is it?</h3><p class="note">The same strategy across every growth rate and climate scenario for this year.</p><div class="scroll"><table id="x-sens"></table></div></div>
+<div class="ai" style="margin-top:22px"><h3>Ask about this plan</h3><div class="ctrl"><input type="text" id="x-q" style="flex:1;min-width:220px" placeholder="For example: why does the plan build so many batteries?" aria-label="Question"><button class="btn" id="x-ask">Ask</button></div><output id="x-out"></output></div>
+</div>
+</section>
+
+<!-- WORKSPACE -->
+<section class="view" id="v-workspace">
+<div class="band"><div class="wrap"><h1>Your data</h1><p>Drop in an hourly load file from a utility, campus or company to see its peak, how peaky it is, and what trimming the top hours would be worth. Your file stays in your browser.</p></div></div>
+<div class="wrap">
+<div class="drop" id="u-drop"><p><b>Drop a CSV here</b> or choose a file. Two columns: a timestamp and a load in kW or MW.</p><input type="file" id="u-file" accept=".csv,text/csv" aria-label="Load file"> <button class="btn alt" id="u-sample">Try with Texas 2025</button></div>
+<div id="u-res" style="margin-top:22px"></div>
+</div>
+</section>
+
+<!-- WATCH -->
+<section class="view" id="v-watch">
+<div class="band"><div class="wrap"><h1>Data watch</h1><p>What the platform is built on, how fresh each source is, and what kind of change would trigger a new forecast.</p></div></div>
+<div class="wrap"><div class="scroll"><table class="stack" id="s-src"></table></div>
+<h2 style="margin-top:30px">Version history</h2><div id="s-ver"></div></div>
+</section>
+
+<!-- METHOD -->
+<section class="view" id="v-method">
+<div class="band"><div class="wrap"><h1>Method and limits</h1><p>How the models work, what was checked, and what they cannot yet tell you.</p></div></div>
+<div class="wrap" id="m-body"></div>
+</section>
+
+<footer><div class="wrap">ClimateGrid AI · Master of Environmental Management project prototype · Built <span id="f-built"></span> from public data (EIA, NOAA, NASA, IPCC, Danish Energy Agency via PyPSA, Ember via Our World in Data). Scenarios are model outputs, not forecasts of what will happen.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f0=v=>v==null?'–':Math.round(v).toLocaleString('en-US'), f1=v=>v==null?'–':(+v).toLocaleString('en-US',{maximumFractionDigits:1,minimumFractionDigits:1}), f2=v=>(+v).toFixed(2);
+const NAMES={1:'Conventional',2:'Climate-aware',3:'Climate-aware + flexible demand',4:'+ full carbon accounting'};
+const DESC={1:'Plans with past weather, builds supply only. Then faces the warmer real climate.',2:'Plans with the climate-adjusted forecast, builds supply only.',3:'Also uses efficiency, demand response and virtual power plants.',4:'Same as 3, and prices lifecycle carbon at the US EPA social cost of $190 per tonne.'};
+const TL={solar:'Solar',wind:'Wind',CCGT:'Gas combined cycle',OCGT:'Gas peaker',nuclear:'Nuclear',bat_P:'Batteries',DR:'Flexible demand',coal:'Coal',gas_steam:'Old gas steam',dis:'Battery output'};
+const TC={solar:'var(--sun)',wind:'var(--blue)',CCGT:'var(--gray)',OCGT:'var(--coral)',nuclear:'#8a6fd1',bat_P:'var(--g2)',DR:'var(--g2)',coal:'#5b4a3f',gas_steam:'#a08f86',dis:'var(--g2)'};
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'}
+function hideTip(){tip.style.display='none'}
+const bars=(el,items,max,fmt=f1,unit='')=>{max=max||Math.max(...items.map(i=>Math.abs(i.v)),1e-9);el.innerHTML=items.map(i=>`<div class="row"><span>${esc(i.l)}</span><span class="bar"><i style="width:${Math.max(0,Math.abs(i.v)/max*100)}%;background:${i.c||'var(--g2)'}"></i></span><span class="v">${fmt(i.v)}${unit}</span></div>`).join('')};
+let D=null; const S={year:'2050',climate:'ssp245',growth:'0.02',strategy:3,wmetric:'cagr10',pyear:'2050'};
+try{const s=JSON.parse(localStorage.getItem('cg-state')||'{}');Object.assign(S,s)}catch(e){}
+const save=()=>{try{localStorage.setItem('cg-state',JSON.stringify(S))}catch(e){}};
+const pick=(y,c,g,s)=>D.scen.find(r=>r.year==+y&&r.climate==c&&Math.abs(r.growth-(+g))<1e-6&&r.strategy==s);
+const cur=s=>pick(S.year,S.climate,S.growth,s??S.strategy);
+const CLN={none:"today's climate",ssp245:'moderate warming (SSP2-4.5)',ssp585:'high emissions (SSP5-8.5)'};
+
+// ---------- line chart ----------
+function line(svg,series,o={}){if(typeof d3==="undefined")return;
+  const draw=()=>{const W=svg.clientWidth||600,H=+svg.getAttribute('height'),m={l:52,r:12,t:10,b:28};
+    const xs=series.flatMap(s=>s.pts.map(p=>p[0])),ys=series.flatMap(s=>s.pts.map(p=>p[1])).concat(o.y0!=null?[o.y0]:[]);
+    const x=(o.xtime?d3.scaleTime():d3.scaleLinear()).domain(d3.extent(xs)).range([m.l,W-m.r]);
+    const y=d3.scaleLinear().domain([o.y0??d3.min(ys),d3.max(ys)]).nice().range([H-m.b,m.t]);
+    const xt=x.ticks(Math.max(2,Math.floor(W/110))),yt=y.ticks(5);
+    let h=yt.map(t=>`<line x1="${m.l}" x2="${W-m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l-6}" y="${y(t)+4}" text-anchor="end">${esc(o.yfmt?o.yfmt(t):t.toLocaleString('en-US'))}</text>`).join('');
+    h+=xt.map(t=>`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${esc(o.xfmt?o.xfmt(t):t)}</text>`).join('');
+    for(const s of series){const p=d3.line().x(d=>x(d[0])).y(d=>y(d[1]))(s.pts);h+=`<path d="${p}" fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 4"':''}/>`;
+      if(s.dots) h+=s.pts.map(d=>`<circle cx="${x(d[0])}" cy="${y(d[1])}" r="4.5" fill="${s.c}"/>`).join('')}
+    if(o.ylab) h+=`<text x="${m.l}" y="${m.t-0}" dy="-2">${esc(o.ylab)}</text>`;
+    if(o.ann) h+=o.ann(x,y);
+    svg.innerHTML=h; svg._x=x; svg._y=y};
+  svg._draw=draw; if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._draw());svg._ro.observe(svg)} draw();
+}
+
+// ---------- routing ----------
+const VIEWS=['overview','planner','demand','world','tradeoffs','carbon','avoided','explain','workspace','watch','method'];
+const rendered={};
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'overview';
+  $$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $$('nav.tabs a').forEach(a=>{a.removeAttribute('aria-current');if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page')});
+  const a=$(`nav.tabs a[href="#${v}"]`); a&&a.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(D){R[v]&&R[v]();} scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// segmented controls
+function syncSeg(){$$('.seg').forEach(g=>{const k=g.dataset.k;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==S[k])))})}
+document.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const k=b.parentElement.dataset.k;S[k]=b.dataset.v;save();syncSeg();const v=location.hash.slice(1)||'overview';R[v]&&R[v]()});
+
+const R={};
+// ---------- overview ----------
+R.overview=()=>{
+  const g=s=>pick(2050,'ssp245',0.02,s), s1=g(1),s2=g(2),s3=g(3),s4=g(4);
+  $('#o-thru').textContent=D.demand.span[1];
+  const capB=s2.new_capex_busd-s3.new_capex_busd, yrB=s2.annual_system_cost_busd-s3.annual_system_cost_busd, c50=D.climate.scen.ssp245_2050;
+  $('#o-figs').innerHTML=[[`+${f1(c50.dT_jja.mean)}°C`,'Texas summer warming by 2050, NASA CMIP6 models'],[`+${f1(c50.peak_pct_mean.mean)}%`,'added to the yearly peak by heat alone'],[`$${f1(capB)}B`,'less up-front building with flexible demand'],[`${f0(s2.lifecycle_emissions_mt-s4.lifecycle_emissions_mt)} Mt`,'less CO₂ a year when carbon is fully counted'],[`${f1(D.demand.validation.peak_mw.C_gradient_boosting.test_mape_level_adjusted)}%`,'AI peak-forecast error on unseen days']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+  const m=[['Yearly cost, $B','annual_system_cost_busd'],['Up-front build, $B','new_capex_busd'],['Lifecycle CO₂, Mt/yr','lifecycle_emissions_mt'],['Blackout energy in record heat, GWh','stress_unserved_gwh']];
+  const short=['Conventional','Climate-aware','+ Flexible demand','+ Full carbon'];
+  $('#o-chart').innerHTML=m.map(([l,k])=>{const vals=[s1,s2,s3,s4].map(r=>r[k]||0);const mx=Math.max(...vals,1e-9);
+    return `<div style="margin:12px 0 5px;font-weight:700;color:#fff;font-size:13.5px">${l}</div><div class="rows" style="gap:6px">`+vals.map((v,i)=>`<div class="row"><span>${short[i]}</span><span class="bar"><i style="width:${v/mx*100}%;background:${k=='stress_unserved_gwh'&&v>0.5?'var(--coral)':i==2?'var(--amber)':'#7fa4c4'}"></i></span><span class="v">${f1(v)}</span></div>`).join('')+'</div>'}).join('');
+  const IC={learn:'<path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/>',warm:'<path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',scale:'<path d="M12 3v18M5 7h14M5 7l-3 7a4 4 0 0 0 6 0zM19 7l-3 7a4 4 0 0 0 6 0z"/>',leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-7 9-10 16-10 0 7-3 16-9 17z"/><path d="M4 21c4-6 8-9 12-11"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9a3 3 0 0 0-3-1.5c-2 0-3 1-3 2.2 0 3 6 1.6 6 4.6 0 1.2-1.2 2.2-3 2.2a3.4 3.4 0 0 1-3-1.6M12 6v1.5M12 16.5V18"/>',eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',up:'<path d="M12 16V4M6 10l6-6 6 6M4 20h16"/>'};
+  const ic=k=>`<div class="ic"><svg viewBox="0 0 24 24">${IC[k]}</svg></div>`;
+  $('#o-steps').innerHTML=[['01','learn','Learn from the past','Ten years of hourly Texas demand (EIA‑930) matched with temperatures from four NOAA weather stations. Three models learn how heat and cold move demand; the best is tested on 2024–2026 days it never saw.'],['02','warm','Warm the weather','Warming from three NASA NEX‑GDDP CMIP6 climate models is added to ten real weather years, separating the climate effect from economic growth.'],['03','search','Search for the best grid','A HiGHS optimizer chooses what to build and how to run it every 3 hours for a year, with a 15% reserve on the tightest hours, and reports cost, lifecycle carbon and reliability.']].map(([n,k,h,p])=>`<div class="step">${ic(k)}<div class="n">${n}</div><h3>${h}</h3><p style="margin:0" class="note">${p}</p></div>`).join('');
+  $('#o-links').innerHTML=[['planner','bolt','Plan the grid','Compare four planning strategies for 2035 or 2050.'],['demand','learn','Heat and demand','How temperature drives demand, and how accurate the AI is.'],['world','globe','World map','Screen 200+ countries for demand growth, carbon and warming.'],['tradeoffs','scale','Tradeoffs','Cost versus carbon, ranked by your own priorities.'],['carbon','leaf','Carbon','Embodied versus operating emissions and carbon payback.'],['avoided','coin','Avoided costs','What cutting the peak is worth.'],['explain','eye','Why this answer','Trace any plan back to its data and assumptions.'],['workspace','up','Your data','Upload a load file and size peak-trimming options.']].map(([h,k,t,p])=>`<a class="card" href="#${h}" style="text-decoration:none;color:inherit">${ic(k)}<h3>${t}</h3><p style="margin:0" class="note">${p} →</p></a>`).join('');
+};
+// animated power-flow lines over the hero
+{const cv=document.getElementById('flow');if(cv&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const c=cv.getContext('2d');let W,H,P=[];const rs=()=>{W=cv.width=cv.clientWidth*devicePixelRatio;H=cv.height=cv.clientHeight*devicePixelRatio;P=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,v:.4+Math.random()*1.6,l:40+Math.random()*160,h:Math.random()<.25}))};rs();addEventListener('resize',rs);
+ const tick=()=>{c.clearRect(0,0,W,H);for(const p of P){const g=c.createLinearGradient(p.x-p.l,0,p.x,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,p.h?'rgba(255,170,110,.9)':'rgba(120,210,220,.7)');c.strokeStyle=g;c.lineWidth=1.4*devicePixelRatio;c.beginPath();c.moveTo(p.x-p.l,p.y);c.lineTo(p.x,p.y);c.stroke();p.x+=p.v*devicePixelRatio;if(p.x-p.l>W){p.x=0;p.y=Math.random()*H}}requestAnimationFrame(tick)};tick()}}
+// ---------- planner ----------
+R.planner=()=>{
+  $('#p-strats').innerHTML=[1,2,3,4].map(s=>`<button class="strat" data-s="${s}" aria-pressed="${s==S.strategy}"><b>${s}. ${NAMES[s]}</b>${DESC[s]}</button>`).join('');
+  const r=cur(); if(!r){$('#p-kpis').textContent='No result for this combination.';return}
+  const stressBad=r.stress_unserved_gwh>0.5, ueBad=r.unserved_gwh>0.5;
+  $('#p-kpis').innerHTML=[[`$${f1(r.annual_system_cost_busd)}B`,'yearly cost of new builds, fuel and operations'],[`$${f1(r.new_capex_busd)}B`,'up-front construction spending'],[`${f1(r.lifecycle_emissions_mt)} Mt`,'lifecycle CO₂ per year'],[`${f1(r.upfront_embodied_mt)} Mt`,'one-time embodied CO₂ in new equipment'],[`${f1(r.unserved_gwh)} GWh`,'unserved energy in a typical (2025-like) year',ueBad],[`${f1(r.stress_unserved_gwh)} GWh`,'unserved energy in a 2023-like record-heat year',stressBad],[`${f1(r.peak_load_gw)} GW`,'peak demand the plan must serve'],[`${f1(r.lead_years)} yrs`,'average time to build what is chosen']].map(([b,s,bad])=>`<div class="kpi ${bad?'bad':''}"><b>${b}</b><span>${s}${bad?' <span class="pill warn">reliability gap</span>':''}</span></div>`).join('');
+  const n=r.new_mw, bl=['solar','wind','CCGT','OCGT','nuclear','bat_P','DR'].map(k=>({l:TL[k]+(k=='bat_P'?` (${f0(n.bat_E/1000)} GWh)`:''),v:n[k]/1000,c:TC[k]}));
+  if(r.ee_saved_twh>0) bl.push({l:'Efficiency (TWh saved)',v:r.ee_saved_twh,c:'var(--lime)'});
+  bars($('#p-build'),bl,null,f1);
+  const mx=r.energy_mix_twh; bars($('#p-mix'),Object.keys(mx).map(k=>({l:TL[k]||k,v:mx[k],c:TC[k]})).sort((a,b)=>b.v-a.v),null,f0);
+  const all=[1,2,3,4].map(s=>cur(s));
+  const rows=[['Yearly cost ($B)','annual_system_cost_busd',f1],['Up-front build ($B)','new_capex_busd',f1],['Lifecycle CO₂ (Mt/yr)','lifecycle_emissions_mt',f1],['Embodied CO₂, one-time (Mt)','upfront_embodied_mt',f1],['Unserved, typical year (GWh)','unserved_gwh',f1],['Unserved, record heat (GWh)','stress_unserved_gwh',f1],['New gas (GW)',r=>(r.new_mw.CCGT+r.new_mw.OCGT)/1000,f1],['New solar + wind (GW)',r=>(r.new_mw.solar+r.new_mw.wind)/1000,f1],['New batteries (GW)',r=>r.new_mw.bat_P/1000,f1],['Flexible demand (GW)',r=>r.new_mw.DR/1000,f1]];
+  $('#p-table').innerHTML=`<thead><tr><th></th>${all.map((x,i)=>`<th class="n">${i+1}. ${esc(NAMES[i+1])}</th>`).join('')}</tr></thead><tbody>`+rows.map(([l,k,f])=>`<tr><td>${l}</td>${all.map(x=>`<td class="n">${f(typeof k=='function'?k(x):x[k])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('#p-tnote').textContent=`Scenario: ${S.year}, ${CLN[S.climate]}, demand +${(S.growth*100).toFixed(0)}% a year. Costs in 2025 US dollars; yearly cost excludes fixed costs of existing plants, which are the same in every plan. Strategy 1 was optimized for past weather, then run against the warmer demand.`;
+  $('#p-ai-out').textContent='';
+};
+document.addEventListener('click',e=>{const b=e.target.closest('.strat');if(!b)return;S.strategy=+b.dataset.s;save();R.planner()});
+// ---------- demand ----------
+R.demand=()=>{
+  const dm=D.demand, rs=dm.response;
+  line($('#d-resp'),[{pts:rs.temp_c.map((t,i)=>[t,rs.peak_mw[i]/1000]),c:'var(--g2)',w:3}],{ylab:'GW',xfmt:t=>t+' °C'});
+  const sg=dm.shap_groups_peak; bars($('#d-shap'),Object.keys(sg).map(k=>({l:k,v:sg[k]})).sort((a,b)=>b.v-a.v),100,f1,'%');
+  const ts=dm.test_series; $('#d-span').textContent=`${ts.date[0]} to ${ts.date[ts.date.length-1]}`;
+  const dt=ts.date.map(d=>new Date(d+'T12:00'));
+  line($('#d-val'),[{pts:dt.map((d,i)=>[d,ts.obs[i]/1000]),c:'var(--gray)',w:1.5},{pts:dt.map((d,i)=>[d,ts.gbm[i]/1000]),c:'var(--g2)',w:1.5}],{xtime:true,xfmt:d3.timeFormat('%b %Y'),ylab:'GW'});
+  const v=dm.validation;const M={A_conventional:'Conventional (calendar + trend)',B_weather_regression:'Weather regression',C_gradient_boosting:'Gradient boosting (AI)'};
+  $('#d-metrics').innerHTML='<thead><tr><th>Model</th><th class="n">Peak error</th><th class="n">Peak error, level adjusted</th><th class="n">Hottest days</th><th class="n">Coldest days</th><th class="n">Daily energy error, level adjusted</th></tr></thead><tbody>'+Object.keys(M).map(k=>`<tr><td>${M[k]}</td><td class="n">${f1(v.peak_mw[k].test_mape)}%</td><td class="n">${f1(v.peak_mw[k].test_mape_level_adjusted)}%</td><td class="n">${f1(v.peak_mw[k].test_hot_mape_level_adjusted)}%</td><td class="n">${f1(v.peak_mw[k].test_cold_mape_level_adjusted)}%</td><td class="n">${f1(v.load_mwh[k].test_mape_level_adjusted)}%</td></tr>`).join('')+'</tbody>';
+  const sc=$('#d-scen').value, gr=+$('#d-gr').value; $('#d-grv').textContent=gr+'%';
+  const it=[];for(const y of [2030,2035,2040,2050]){const c=D.climate.scen[`${sc}_${y}`];const grow=(Math.pow(1+gr/100,y-2025)-1)*100;
+    it.push({l:`${y} weather effect on peak`,v:c.peak_pct_mean.mean,c:'var(--coral)'},{l:`${y} growth effect`,v:grow,c:'var(--gray)'})}
+  const mx=Math.max(...it.map(i=>i.v));
+  $('#d-clim').innerHTML=it.map(i=>`<div class="row"><span>${i.l}</span><span class="bar"><i style="width:${i.v/mx*100}%;background:${i.c}"></i></span><span class="v">+${f1(i.v)}%</span></div>`).join('');
+  const c50=D.climate.scen[`${sc}_2050`];
+  $('#d-climnote').textContent=`By 2050 the three climate models warm Texas summers by ${f1(c50.dT_jja.min)} to ${f1(c50.dT_jja.max)} °C relative to the 2016–2025 weather, which adds ${f1(c50.peak_pct_mean.min)}% to ${f1(c50.peak_pct_mean.max)}% to the average yearly peak and ${f1(c50.energy_pct.min)}% to ${f1(c50.energy_pct.max)}% to yearly energy. Growth from people, industry and data centers is a separate assumption (slider) and is usually the larger driver. Weather effects are model associations, not proven causes.`;
+};
+$('#d-scen').addEventListener('change',()=>R.demand());$('#d-gr').addEventListener('input',()=>R.demand());
+// ---------- world ----------
+R.world=async()=>{
+  const svg=$('#w-map'); if(typeof d3==='undefined'){svg.innerHTML='<text x="20" y="30">The map library could not load.</text>';return}
+  const byIso=Object.fromEntries(D.world.map(c=>[c.iso,c]));const W2=D.warming||{};
+  const feats=D.shapes.features.filter(f=>f.properties.name!=='Antarctica');
+  if(!D._wound){const fix=p=>d3.geoArea({type:'Polygon',coordinates:p})>2*Math.PI?p.map(r=>r.slice().reverse()):p;for(const f of feats){const g=f.geometry;g.coordinates=g.type==='Polygon'?fix(g.coordinates):g.coordinates.map(fix)}D._wound=1}
+  const K=S.wmetric, val=f=>{const w=W2[f.id];const iso=w&&w.iso3;const c=iso&&byIso[iso];if(K==='dT')return w?w.dT_ann:null;return c?c[K]:null};
+  const lab={cagr10:['Demand growth, % a year (last 10 years)',v=>f1(v)+'%'],carbon_g_kwh:['Carbon intensity, g CO₂/kWh',v=>f0(v)],dT:['Projected annual warming by ~2050, °C (one model, SSP2-4.5)',v=>f1(v)+' °C'],per_capita_kwh:['Electricity use per person, kWh/yr',v=>f0(v)]}[K];
+  const vals=feats.map(val).filter(v=>v!=null);
+  const q=d3.scaleQuantile().domain(vals).range(['#e6f5c8','#b9e3b0','#7fc8a0','#3fa58e','#147a6d','#00463c']);
+  const draw=()=>{const W=svg.clientWidth||800,H=Math.min(480,W*0.52);svg.setAttribute('height',H);
+    const proj=d3.geoNaturalEarth1().fitSize([W,H],{type:'Sphere'}),p=d3.geoPath(proj);
+    svg.innerHTML=`<path d="${p({type:'Sphere'})}" fill="none" stroke="var(--line)"/>`+feats.map((f,i)=>{const v=val(f);return `<path data-i="${i}" d="${p(f)}" fill="${v==null?'var(--card)':q(v)}" stroke="var(--bg)" stroke-width=".5"${v==null?' fill-opacity=".9"':''}/>`}).join('')};
+  if(!svg._ro2){svg._ro2=new ResizeObserver(()=>svg._wd());svg._ro2.observe(svg)} svg._wd=draw; draw();
+  svg.onmousemove=e=>{const t=e.target.closest('path[data-i]');if(!t)return hideTip();const f=feats[t.dataset.i],w=W2[f.id],c=w&&byIso[w.iso3];
+    showTip(e,`<b>${esc(f.properties.name)}</b><br>`+(c?`Demand ${f0(c.demand_twh)} TWh (${c.year})<br>Growth ${f1(c.cagr10)}%/yr<br>Carbon ${f0(c.carbon_g_kwh)} g/kWh<br>`:'No electricity data<br>')+(w?`Warming ~${f1(w.dT_ann)} °C`:''))};
+  svg.onmouseleave=hideTip;
+  const qs=q.quantiles();$('#w-key').innerHTML=`<span>${esc(lab[0])}:</span>`+q.range().map((c,i)=>`<span><i style="background:${c};height:12px;width:16px"></i>${i==0?'under '+lab[1](qs[0]):i==q.range().length-1?lab[1](qs[i-1])+'+':lab[1](qs[i-1])+'–'+lab[1](qs[i])}</span>`).join('')+'<span><i style="background:var(--card);height:12px;width:16px;border:1px solid var(--line)"></i>no data</span>';
+  $('#w-note').textContent=K==='dT'?'Warming: NASA NEX-GDDP-CMIP6, MPI-ESM1-2-HR, mean of 3 sample years around 2050 minus 3 around 2010. Single model and few years, so treat as indicative screening only.':'Source: Our World in Data energy dataset (Ember and Energy Institute), latest year per country.';
+  const list=D.world.filter(c=>K==='dT'?false:c[K]!=null).sort((a,b)=>b[K]-a[K]).slice(0,10);
+  if(K==='dT'){const l=Object.values(W2).filter(w=>w.dT_ann!=null).sort((a,b)=>b.dT_ann-a.dT_ann).slice(0,10);$('#w-toph').textContent='Most projected warming';bars($('#w-top'),l.map(w=>({l:w.name,v:w.dT_ann})),null,f1,' °C')}
+  else{$('#w-toph').textContent='Highest: '+lab[0].split(',')[0];bars($('#w-top'),list.map(c=>({l:c.name,v:c[K]})),null,K=='cagr10'?f1:f0,K=='cagr10'?'%':'')}
+};
+$('#w-q').addEventListener('input',e=>{const q=e.target.value.toLowerCase().trim();const c=q&&D.world.find(c=>c.name.toLowerCase().startsWith(q));const w=c&&Object.values(D.warming||{}).find(w=>w.iso3===c.iso);
+  $('#w-one').innerHTML=c?`<h3>${esc(c.name)}</h3><table><tr><td>Electricity demand (${c.year})</td><td class="n">${f0(c.demand_twh)} TWh</td></tr><tr><td>Growth, last 10 years</td><td class="n">${f1(c.cagr10)}%/yr</td></tr><tr><td>Use per person</td><td class="n">${f0(c.per_capita_kwh)} kWh</td></tr><tr><td>Carbon intensity</td><td class="n">${f0(c.carbon_g_kwh)} g/kWh</td></tr><tr><td>Fossil share</td><td class="n">${f1(c.fossil_share)}%</td></tr><tr><td>Projected warming ~2050</td><td class="n">${w?f1(w.dT_ann)+' °C':'–'}</td></tr></table>`:(q?'<p class="note">No match.</p>':'')});
+// ---------- tradeoffs ----------
+R.tradeoffs=()=>{
+  const P=D.pareto.filter(p=>p.year==+S.pyear);const ser=[3,2].map(s=>({pts:P.filter(p=>p.strategy==s).map(p=>[p.lifecycle_emissions_mt,p.annual_system_cost_busd]).sort((a,b)=>a[0]-b[0]),c:s==3?'var(--g2)':'var(--coral)',dots:true,w:2.5}));
+  line($('#t-par'),ser,{ylab:'Yearly cost, $ billion',xfmt:t=>t+' Mt'});
+  const W=S.tw||{cost:3,co2:3,rel:3,capex:2,speed:1};S.tw=W;
+  const lab={cost:'Low yearly cost',co2:'Low lifecycle CO₂',rel:'Reliability in record heat',capex:'Low up-front spending',speed:'Fast to build'};
+  if(!$('#t-w').children.length) $('#t-w').innerHTML=Object.keys(lab).map(k=>`<label>${lab[k]}<input type="range" min="0" max="5" value="${W[k]}" data-w="${k}"></label>`).join('');
+  const all=[1,2,3,4].map(s=>cur(s)),met={cost:r=>r.annual_system_cost_busd,co2:r=>r.lifecycle_emissions_mt,rel:r=>r.stress_unserved_gwh,capex:r=>r.new_capex_busd,speed:r=>r.lead_years};
+  const sc=all.map(r=>{let t=0,ws=0;for(const k in met){const v=all.map(met[k]),mn=Math.min(...v),mx=Math.max(...v);const n=mx-mn<1e-9?1:1-(met[k](r)-mn)/(mx-mn);t+=W[k]*n;ws+=W[k]}return ws?t/ws*100:0});
+  bars($('#t-rank'),all.map((r,i)=>({l:`${i+1}. ${NAMES[i+1]}`,v:sc[i],c:sc[i]==Math.max(...sc)?'var(--g2)':'var(--gray)'})).sort((a,b)=>b.v-a.v),100,f0,' pts');
+};
+$('#t-w').addEventListener('input',e=>{const k=e.target.dataset.w;if(!k)return;S.tw[k]=+e.target.value;save();R.tradeoffs()});
+// ---------- carbon ----------
+R.carbon=()=>{
+  bars($('#c-lca'),D.techs.filter(t=>t.lca_g!=null).map(t=>({l:t.label,v:t.lca_g,c:t.key=='CCGT'||t.key=='OCGT'?'var(--coral)':'var(--g2)'})).concat([{l:'Coal',v:820,c:'#5b4a3f'}]).sort((a,b)=>b.v-a.v),null,f0,' g');
+  const H=D.history;line($('#c-hist'),[{pts:H.map(h=>[h.year,h.ci_lca]),c:'var(--g2)',w:3,dots:true}],{ylab:'g CO₂e/kWh',xfmt:t=>String(t)});
+  const t=D.techs.find(x=>x.key==$('#c-tech').value), dec=+$('#c-dec').value/100; $('#c-decv').textContent=(dec*100).toFixed(1)+'% a year';
+  const cf={solar:.29,wind:.34}[t.key], mw=100, mwh=mw*cf*8760, up=t.embodied_t_per_mw*mw, ci0=H[H.length-1].ci_lca/1e6*1e3; // t/MWh
+  let cum=-up,pay=null;const pts=[[0,-up/1000]];
+  for(let y=1;y<=t.life;y++){const ci=ci0*Math.pow(1-dec,y-1);cum+=mwh*(ci-t.lca_g/1e3*0);if(pay==null&&cum>=0)pay=y-1+( (cum-mwh*ci)<0? (-(cum-mwh*ci))/(mwh*ci):0);pts.push([y,cum/1000])}
+  $('#c-kpis').innerHTML=[[f0(up/1000)+' kt','up-front CO₂e to build'],[f0(mwh*ci0/1000)+' kt','CO₂e avoided in year one'],[pay==null?'never':f1(pay)+' yrs','carbon payback'],[f0(cum/1000)+' kt','net CO₂e saved over '+t.life+' years']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+  line($('#c-pay'),[{pts,c:'var(--g2)',w:3}],{ylab:'Cumulative net CO₂e, kt',xfmt:t=>'yr '+t,ann:(x,y)=>`<line x1="${x(0)}" x2="${x(t.life)}" y1="${y(0)}" y2="${y(0)}" stroke="var(--coral)" stroke-dasharray="4 4"/>`});
+};
+$('#c-tech').addEventListener('change',()=>R.carbon());$('#c-dec').addEventListener('input',()=>R.carbon());
+// ---------- avoided ----------
+R.avoided=()=>{
+  const a=cur(2),b=cur(3);
+  $('#a-lp').innerHTML=[[`$${f1(a.new_capex_busd-b.new_capex_busd)}B`,'less up-front construction'],[`$${f1(a.annual_system_cost_busd-b.annual_system_cost_busd)}B`,'lower yearly system cost'],[`${f1((a.new_mw.CCGT+a.new_mw.OCGT-b.new_mw.CCGT-b.new_mw.OCGT)/1000)} GW`,'new gas plants not needed'],[`${f1((a.new_mw.bat_P-b.new_mw.bat_P)/1000)} GW`,'fewer new batteries'],[`${f1(a.lifecycle_emissions_mt-b.lifecycle_emissions_mt)} Mt`,'less lifecycle CO₂ a year'],[`${f1(b.new_mw.DR/1000)} GW`,'flexible demand enrolled instead']].map(([v,s])=>`<div class="kpi"><b>${v}</b><span>${s}</span></div>`).join('');
+  const mw=+$('#a-mw').value||0,alt=D[$('#a-alt').value],k=+$('#a-def').value||0,r=(+$('#a-r').value||0)/100;
+  const capex=mw*1000*alt.capex_kw, fixed=mw*1000*alt.fixed_kw_yr, prog=mw*1000*D.dr_fixed_kw_yr;
+  const pvDefer=k>0?capex*(1-1/Math.pow(1+r,k)):capex;
+  $('#a-out').innerHTML=[[`$${f0(capex/1e6)}M`,'construction cost of the plant you would otherwise build'],[k>0?`$${f0(pvDefer/1e6)}M`:'$'+f0(capex/1e6)+'M',k>0?`value today of delaying it ${k} years`:'construction permanently avoided'],[`$${f0(fixed/1e6)}M`,'yearly cost of owning that plant (capital + upkeep)'],[`$${f0(prog/1e6)}M`,'yearly cost of a flexible-demand program of the same size'],[`$${f0((fixed-prog)/1e6)}M`,'net yearly saving']].map(([v,s])=>`<div class="kpi"><b>${v}</b><span>${s}</span></div>`).join('');
+  $('#a-note').textContent=`Plant costs: Danish Energy Agency / PyPSA technology data (2030), converted at ${D.fx} USD per EUR. Program cost assumes a virtual power plant costs about 40% of a gas peaker per kW, following Brattle (2023). "Avoided" means the plant is never needed; "deferred" means it is still built later, so only the time value is saved. A real program must also prove it reduces the peak on the hottest days.`;
+};
+['#a-mw','#a-alt','#a-def','#a-r'].forEach(s=>$(s).addEventListener('input',()=>R.avoided()));
+// ---------- explain ----------
+function facts(r){const n=r.new_mw;return {scenario:`${S.year}, ${CLN[S.climate]}, demand growth ${(S.growth*100).toFixed(0)}%/yr, strategy ${r.strategy} (${NAMES[r.strategy]})`,peak_gw:+f1(r.peak_load_gw),energy_twh:+f0(r.energy_twh),annual_cost_busd:+f1(r.annual_system_cost_busd),capex_busd:+f1(r.new_capex_busd),lifecycle_mt:+f1(r.lifecycle_emissions_mt),embodied_mt:+f1(r.upfront_embodied_mt),unserved_typical_gwh:+f1(r.unserved_gwh),unserved_record_heat_gwh:+f1(r.stress_unserved_gwh),new_gw:Object.fromEntries(Object.entries(n).map(([k,v])=>[TL[k]||k,+(v/1000).toFixed(1)])),efficiency_twh:+f1(r.ee_saved_twh),mix_twh:Object.fromEntries(Object.entries(r.energy_mix_twh).map(([k,v])=>[TL[k]||k,Math.round(v)])),climate_effect_on_peak_pct:S.climate=='none'?0:D.climate.scen[`${S.climate}_${S.year}`].peak_pct_mean,summer_warming_c:S.climate=='none'?0:D.climate.scen[`${S.climate}_${S.year}`].dT_jja}}
+R.explain=()=>{
+  const r=cur(); $('#x-sel').textContent=`${S.year} · ${CLN[S.climate]} · +${(S.growth*100).toFixed(0)}%/yr · ${NAMES[S.strategy]}`;
+  const c=S.climate=='none'?null:D.climate.scen[`${S.climate}_${S.year}`];
+  const cards=[['What is predicted',`Peak demand of ${f1(r.peak_load_gw)} GW and ${f0(r.energy_twh)} TWh a year in ${S.year}, served by the plan shown in the planner.`],
+  ['Why',c?`Economic growth of ${(S.growth*100).toFixed(0)}% a year from the 2025 level, plus a climate effect of about +${f1(c.peak_pct_mean.mean)}% on the yearly peak (range ${f1(c.peak_pct_mean.min)} to ${f1(c.peak_pct_mean.max)}% across three climate models).`:`Economic growth of ${(S.growth*100).toFixed(0)}% a year from the 2025 level, using today's weather.`],
+  ['How it was calculated','Gradient-boosted demand model (LightGBM) on observed weather plus climate deltas; then a HiGHS linear program over 2,920 three-hour steps of 2025 load, solar and wind shapes, minimizing annualized cost.'],
+  ['Climate assumptions',c?`NASA NEX-GDDP-CMIP6 (${D.climate.models.join(', ')}), summer warming ${f1(c.dT_jja.mean)} °C vs 2016–2025 weather. Solar output −0.4% per °C, thermal plants −0.7% per °C in the plan.`:'No added warming: the 2025 observed year is used as is.'],
+  ['Constraints that shaped it','Supply must equal demand every 3 hours; 15% reserve above the 60 highest-demand and 60 highest net-demand periods; batteries 1–8 hours; flexible demand capped at 10% of peak, 4 hours a day, with 10% rebound; efficiency up to 15% of temperature-driven load.'],
+  ['Alternatives evaluated','Solar, onshore wind, gas combined cycle, gas peakers, nuclear, batteries, efficiency and flexible demand, chosen jointly. Four strategies and 18 scenarios were solved.'],
+  ['Money',`$${f1(r.new_capex_busd)}B up front, $${f1(r.annual_system_cost_busd)}B a year including annualized capital at a 7% real discount rate.`],
+  ['Environment',`${f1(r.lifecycle_emissions_mt)} Mt CO₂e a year over the lifecycle, of which ${f1(r.op_emissions_mt)} Mt is burned at power plants. New equipment embodies ${f1(r.upfront_embodied_mt)} Mt up front.`],
+  ['Reliability',`${f1(r.unserved_gwh)} GWh unserved in a 2025-like year and ${f1(r.stress_unserved_gwh)} GWh in a 2023-like record-heat year.`],
+  ['Uncertainty','Demand model error is about 3–4% on daily peaks. Only three climate models and six sample years per period were used. Costs are European-sourced technology data converted to dollars. Results are scenarios, not predictions.'],
+  ['Sources','EIA-930 and EIA-860 via Catalyst Cooperative PUDL; NOAA GHCN-Daily; NASA NEX-GDDP-CMIP6; PyPSA technology-data (Danish Energy Agency, Lazard); IPCC AR5 Annex III; Kallitsis et al. 2024; Brattle 2023; LBNL 2018; US EPA 2023.']];
+  $('#x-cards').innerHTML=cards.map(([h,p])=>`<div class="card"><h3>${h}</h3><p style="margin:0">${esc(p)}</p></div>`).join('');
+  const rows=[];for(const cl of ['none','ssp245','ssp585'])for(const g of [0.01,0.02,0.03]){const x=pick(S.year,cl,g,S.strategy);rows.push(`<tr><td>${esc(CLN[cl])}</td><td class="n">${g*100}%</td><td class="n">${f1(x.peak_load_gw)}</td><td class="n">${f1(x.annual_system_cost_busd)}</td><td class="n">${f1(x.new_capex_busd)}</td><td class="n">${f1(x.lifecycle_emissions_mt)}</td><td class="n">${f1(x.stress_unserved_gwh)}</td></tr>`)}
+  $('#x-sens').innerHTML='<thead><tr><th>Climate</th><th class="n">Growth</th><th class="n">Peak GW</th><th class="n">Yearly $B</th><th class="n">Up-front $B</th><th class="n">CO₂ Mt</th><th class="n">Record-heat GWh unserved</th></tr></thead><tbody>'+rows.join('')+'</tbody>';
+};
+// Built-in explainer used when no AI service is connected: assembles sentences from the model's own numbers
+function autoExplain(q){const r=cur(),a=[1,2,3,4].map(s=>cur(s)),n=r.new_mw,best=a.reduce((m,x)=>x.annual_system_cost_busd<m.annual_system_cost_busd?x:m);
+  const g=(n.CCGT+n.OCGT)/1000, re=(n.solar+n.wind)/1000;
+  return `In ${S.year}, with ${CLN[S.climate]} and demand growing ${(S.growth*100).toFixed(0)}% a year, Texas needs to serve a peak of about ${f1(r.peak_load_gw)} GW. The "${NAMES[r.strategy]}" plan adds ${f1(re)} GW of solar and wind, ${f1(g)} GW of gas, ${f1(n.bat_P/1000)} GW of batteries and ${f1(n.DR/1000)} GW of flexible demand. It costs about $${f1(r.annual_system_cost_busd)} billion a year ($${f1(r.new_capex_busd)} billion to build) and emits ${f1(r.lifecycle_emissions_mt)} million tonnes of CO₂ a year over its full lifecycle.\n\nOf the four strategies, "${NAMES[best.strategy]}" is cheapest per year; "${NAMES[4]}" is cleanest at ${f1(a[3].lifecycle_emissions_mt)} Mt. In a normal year this plan leaves ${f1(r.unserved_gwh)} GWh unserved; in a 2023-style heat wave it would leave ${f1(r.stress_unserved_gwh)} GWh unserved, which is why planning across several extreme weather years is the next step.\n\n(This summary is generated from the model's numbers. Open the site inside the Claude app to ask free-form questions.)`}
+// AI (sample capability)
+let sample=null;
+async function ask(out,q){if(!sample){out.textContent=autoExplain(q);return}
+  const r=cur();const all=[1,2,3,4].map(s=>facts(cur(s)));
+  const prompt=`You explain electricity-planning model results to a general audience. Use ONLY the numbers in the JSON below; do not invent numbers, causes or sources. If something is not in the data, say so. Plain English, short paragraphs, under 200 words, no headings, no bullet symbols.\n\nSelected plan:\n${JSON.stringify(facts(r))}\n\nAll four strategies for the same scenario:\n${JSON.stringify(all)}\n\nQuestion: ${q}`;
+  out.textContent='Thinking…';
+  try{const res=await sample(prompt,{onText:({text})=>{out.textContent=text}});out.textContent=res.text}catch(e){out.textContent=e&&e.code==='rate_limited'?'Too many questions at once. Try again in a minute.':'The AI could not answer just now.'}}
+$('#p-ai').addEventListener('click',()=>ask($('#p-ai-out'),'Explain what this plan builds, why, and how it compares with the other three strategies. Mention the reliability result.'));
+$('#x-ask').addEventListener('click',()=>{const q=$('#x-q').value.trim();if(q)ask($('#x-out'),q)});
+$('#x-q').addEventListener('keydown',e=>{if(e.key==='Enter')$('#x-ask').click()});
+// ---------- workspace ----------
+function analyze(ts,vals,unit){
+  const n=vals.length; if(n<48){$('#u-res').innerHTML='<p class="note">Need at least 48 hourly rows.</p>';return}
+  const sum=vals.reduce((a,b)=>a+b,0),pk=Math.max(...vals),mean=sum/n,lf=mean/pk,sorted=[...vals].sort((a,b)=>b-a);
+  const shave=p=>{const cap=pk*(1-p);let hrs=0,energy=0,maxRun=0,run=0;for(const v of vals){if(v>cap){hrs++;energy+=v-cap;run++;maxRun=Math.max(maxRun,run)}else run=0}return{hrs,energy,maxRun,mw:pk*p}};
+  const opts=[0.05,0.10,0.15].map(shave);const u=unit;
+  const yr=n/8760, alt=D.ocgt.fixed_kw_yr, k=u==='kW'?1:1000;
+  $('#u-res').innerHTML=`<div class="kpis">${[[f0(pk),'peak ('+u+')'],[f0(sum/yr/(u==='kW'?1e3:1)),'energy per year ('+(u==='kW'?'MWh':'MWh')+')'],[(lf*100).toFixed(0)+'%','load factor (average ÷ peak)'],[f1((pk-sorted[Math.min(n-1,Math.round(n*0.01))])/pk*100)+'%','of the peak happens in the top 1% of hours']].map(([b,s])=>`<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('')}</div>
+  <div class="card" style="margin-top:18px"><h3>Trimming the peak</h3><div class="scroll"><table><thead><tr><th>Cut peak by</th><th class="n">Hours affected / yr</th><th class="n">Longest event (h)</th><th class="n">Energy to shift (${u==='kW'?'kWh':'MWh'}/yr)</th><th class="n">Battery to do it (${u}h)</th><th class="n">Avoided peaker cost ($/yr)</th></tr></thead><tbody>${[5,10,15].map((p,i)=>{const o=opts[i];return `<tr><td>${p}% (${f0(o.mw)} ${u})</td><td class="n">${f0(o.hrs/yr)}</td><td class="n">${o.maxRun}</td><td class="n">${f0(o.energy/yr)}</td><td class="n">${f0(o.mw*o.maxRun)}</td><td class="n">$${f0(o.mw*k*alt)}</td></tr>`}).join('')}</tbody></table></div>
+  <p class="note">Avoided cost values each ${u} of peak at the annualized cost of a new gas peaker ($${f0(alt)}/kW‑yr, DEA 2030 data). The battery size is a simple upper bound (cut × longest event) with no recharge limits. Treat as screening.</p></div>
+  <div class="card" style="margin-top:18px"><h3>Load duration curve</h3><svg id="u-ldc" height="220"></svg></div>`;
+  const step=Math.max(1,Math.floor(n/400));line($('#u-ldc'),[{pts:sorted.filter((_,i)=>i%step==0).map((v,i)=>[i*step/n*100,v]),c:'var(--g2)',w:2.5}],{xfmt:t=>t+'%',ylab:u})}
+function parseCSV(text){const L=text.trim().split(/\r?\n/);const out=[];for(const l of L){const c=l.split(/[,;\t]/);const v=parseFloat(c[c.length-1]);if(isFinite(v))out.push(v)}return out}
+$('#u-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const v=parseCSV(await f.text());const u=Math.max(...v)>20000?'kW':'MW';analyze(null,v,u)});
+const dz=$('#u-drop');dz.addEventListener('dragover',e=>{e.preventDefault()});dz.addEventListener('drop',async e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f){const v=parseCSV(await f.text());analyze(null,v,Math.max(...v)>20000?'kW':'MW')}});
+$('#u-sample').addEventListener('click',()=>analyze(null,D.sample_hourly.mw,'MW'));
+R.workspace=()=>{};
+// ---------- watch ----------
+R.watch=()=>{
+  const src=[['Hourly demand and generation, Texas (EIA‑930)','Catalyst Cooperative PUDL nightly build','Through '+D.demand.span[1]+' (weather-matched)','Daily','A month with demand >3% off forecast, or a new all-time peak → retrain demand model'],
+  ['Power plant fleet (EIA‑860)','PUDL out_eia__yearly_generators','2025 annual release','Yearly, monthly early release','Plants added or retired → re-solve optimizer'],
+  ['Daily temperatures, 4 Texas stations (NOAA GHCN‑Daily)','NOAA Open Data on AWS','Through '+D.demand.span[1],'Daily','New extreme (beyond training range) → flag forecasts as extrapolated'],
+  ['Climate projections (NASA NEX‑GDDP‑CMIP6)','NASA on AWS, 3 models × 2 scenarios','v2.0 files','When NASA re-releases','New model version → recompute climate deltas'],
+  ['Technology costs (PyPSA technology‑data)','Danish Energy Agency, Lazard and others','2025, 2030, 2050 cost years','About yearly','Cost change >10% for any technology → re-solve'],
+  ['Lifecycle emissions','IPCC AR5 Annex III; Kallitsis et al. 2024','Published','Rare','New harmonized review → update factors'],
+  ['Global electricity','Our World in Data (Ember, Energy Institute)','Latest year '+Math.max(...D.world.map(c=>c.year)),'Yearly','New country data → refresh map']];
+  $('#s-src').innerHTML='<thead><tr><th>Data</th><th>Where from</th><th>Fresh through</th><th>Updates</th><th>What would trigger a model update</th></tr></thead><tbody>'+src.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('#s-ver').innerHTML=`<div class="card"><h3>Version 0.1 · ${esc(D.built)}</h3><p style="margin:0">First functional release: Texas case study, 3 demand models, 3 climate models × 2 scenarios, 4 strategies × 18 scenarios, Pareto curves, global screening layer. The refresh is run by the project's Python pipeline; scheduled automatic runs are on the roadmap.</p></div>`;
+};
+// ---------- method ----------
+R.method=()=>{
+  const v=D.demand.validation.peak_mw;
+  $('#m-body').innerHTML=[['The question','How can electricity systems adapt to a changing climate without building more expensive, carbon-intensive infrastructure than they need? The prototype tests this on the Texas (ERCOT) grid, which has the hourly data needed, while the world map provides a first global screen.'],
+  ['Demand models',`Daily energy and daily peak are modelled from four-station average temperature (mean, max, min, previous day), heating and cooling degree days, weekday, holidays, season and a growth trend. Winter Storm Uri days (Feb 10–20 2021) are excluded because rolling blackouts make observed demand lower than true demand. Gradient boosting reduced weather-only peak error from ${f1(v.A_conventional.test_mape_level_adjusted)}% (calendar model) to ${f1(v.C_gradient_boosting.test_mape_level_adjusted)}%. All three models under-forecast 2024–2026 growth by about 5%, a reminder that growth, not weather, is the hardest part.`],
+  ['Climate projections','Monthly temperature change between six sampled years around 2010 and six around 2050 from three CMIP6 models (NASA NEX‑GDDP, bias-corrected and downscaled), applied to 2016–2025 weather and scaled linearly to each target year. This captures average warming but not changes in heat-wave shape; quantile mapping is on the roadmap.'],
+  ['Optimizer','A brownfield capacity-expansion linear program solved with HiGHS: existing EIA‑860 plants stay unless they have an announced retirement or pass 60 years of age; new solar, wind, gas, nuclear, batteries, efficiency and flexible demand compete at annualized cost (7% real discount rate). Every 3-hour period must balance; a 15% reserve margin is enforced on the tightest periods; unserved energy costs $10,000/MWh.'],
+  ['Lifecycle carbon','Operating emissions from fuel combustion; supply-chain emissions for gas from IPCC lifecycle medians; embodied carbon for new solar and wind from IPCC medians and for batteries from 90 kg CO₂e per kWh of storage (Kallitsis et al. 2024). Strategy 4 prices all of it at $190/t (US EPA 2023).'],
+  ['What it does not do yet','Transmission within Texas, hydro and long-duration storage, wildfire and flood exposure, hourly heat-wave shapes, building-stock detail, and an automatic news monitor. Texas is islanded, so imports are not modelled. Costs come from European technology catalogues converted to dollars and may understate US wind costs differences. See the roadmap in the project files.']].map(([h,p])=>`<h2 style="margin-top:28px">${h}</h2><p>${esc(p)}</p>`).join('');
+};
+// ---------- boot ----------
+syncSeg();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('#f-built').textContent=d.built;route()}).catch(e=>{console.error('boot',e);document.querySelector('#o-title').textContent='Data could not load. Please refresh.'});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!location.hostname.endsWith('claudeusercontent.com'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let deferredInstall=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;const b=$('#install');b.hidden=false;b.textContent='Install app';b.onclick=async()=>{deferredInstall.prompt();await deferredInstall.userChoice;b.hidden=true}});
+(window.claude?.use?.('sample')||Promise.resolve(null)).then(s=>{sample=s}).catch(()=>{});
+(window.claude?.use?.('desktop')||Promise.resolve(null)).then(async d=>{try{const st=await d?.install?.state();const b=$('#install');if(st==='available'){b.hidden=false;b.onclick=()=>d.install.request()}else if(st==='installed'&&d.install.open){b.hidden=false;b.textContent='Open desktop app';b.onclick=()=>d.install.open()}}catch(e){}}).catch(()=>{});
+}
+</script>
+</body>
+</html>
