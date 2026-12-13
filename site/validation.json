@@ -1,0 +1,1231 @@
+{
+"summary": {
+"n": 24,
+"runtime_s": 110,
+"max_abs_objective_gap_pct": 6.42,
+"mean_abs_objective_gap_pct": 1.56,
+"configs_with_any_shortfall": 10
+},
+"rows": [
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2021,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 10.902,
+"full_objective_busd": 10.83,
+"objective_gap_pct": 0.66,
+"rep_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 16.46,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.85
+},
+"full_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 16.46,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.85
+},
+"new_capacity_gap_pct": 0.0,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2021,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 12.587,
+"full_objective_busd": 12.518,
+"objective_gap_pct": 0.56,
+"rep_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 32.04,
+"OCGT": 5.34,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 31.57,
+"OCGT": 5.81,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 0.0
+},
+"new_capacity_gap_pct": 0.0,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2021,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 25.897,
+"full_objective_busd": 26.016,
+"objective_gap_pct": -0.46,
+"rep_build_gw": {
+"solar": 43.03,
+"wind": 67.79,
+"CCGT": 2.76,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 10.85
+},
+"full_build_gw": {
+"solar": 40.59,
+"wind": 59.48,
+"CCGT": 4.44,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.85
+},
+"new_capacity_gap_pct": 7.86,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2021,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 28.627,
+"full_objective_busd": 28.821,
+"objective_gap_pct": -0.67,
+"rep_build_gw": {
+"solar": 37.12,
+"wind": 71.41,
+"CCGT": 12.68,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 4.85,
+"batE": 38.8,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 38.54,
+"wind": 66.85,
+"CCGT": 19.19,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 2.21,
+"batE": 17.68,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -0.57,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2023,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 10.053,
+"full_objective_busd": 10.201,
+"objective_gap_pct": -1.45,
+"rep_build_gw": {
+"solar": 8.53,
+"wind": 0.0,
+"CCGT": 0.04,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 11.1
+},
+"full_build_gw": {
+"solar": 8.53,
+"wind": 0.0,
+"CCGT": 0.01,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 11.14
+},
+"new_capacity_gap_pct": -0.02,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2023,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 11.3,
+"full_objective_busd": 11.441,
+"objective_gap_pct": -1.23,
+"rep_build_gw": {
+"solar": 15.77,
+"wind": 0.0,
+"CCGT": 17.35,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 15.77,
+"wind": 0.0,
+"CCGT": 17.35,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 0.0
+},
+"new_capacity_gap_pct": 0.0,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 2.29,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 1
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2023,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 26.023,
+"full_objective_busd": 27.584,
+"objective_gap_pct": -5.66,
+"rep_build_gw": {
+"solar": 41.78,
+"wind": 76.54,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 11.1
+},
+"full_build_gw": {
+"solar": 43.16,
+"wind": 74.84,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 11.14
+},
+"new_capacity_gap_pct": 0.22,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2023,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 27.202,
+"full_objective_busd": 29.067,
+"objective_gap_pct": -6.42,
+"rep_build_gw": {
+"solar": 38.54,
+"wind": 90.11,
+"CCGT": 0.85,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.55,
+"batE": 4.38,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 41.06,
+"wind": 87.62,
+"CCGT": 2.43,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -0.81,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2025,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 10.569,
+"full_objective_busd": 10.519,
+"objective_gap_pct": 0.48,
+"rep_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.38
+},
+"full_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.38
+},
+"new_capacity_gap_pct": 0.0,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2025,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 11.631,
+"full_objective_busd": 11.586,
+"objective_gap_pct": 0.39,
+"rep_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 17.57,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 17.57,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 0.0
+},
+"new_capacity_gap_pct": 0.0,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 1.68,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 1
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2025,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 30.578,
+"full_objective_busd": 29.937,
+"objective_gap_pct": 2.14,
+"rep_build_gw": {
+"solar": 44.05,
+"wind": 78.48,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.38
+},
+"full_build_gw": {
+"solar": 44.6,
+"wind": 80.87,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10.38
+},
+"new_capacity_gap_pct": -2.17,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2035,
+"weather_year": 2025,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 31.559,
+"full_objective_busd": 31.244,
+"objective_gap_pct": 1.01,
+"rep_build_gw": {
+"solar": 43.46,
+"wind": 82.66,
+"CCGT": -0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 43.32,
+"wind": 90.69,
+"CCGT": 1.77,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -7.12,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 4.13,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 1
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2021,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 21.829,
+"full_objective_busd": 21.728,
+"objective_gap_pct": 0.46,
+"rep_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 51.58,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 9.03,
+"batE": 72.27,
+"DR": 14.47
+},
+"full_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 50.99,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 9.31,
+"batE": 74.47,
+"DR": 14.47
+},
+"new_capacity_gap_pct": 0.41,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2021,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 23.615,
+"full_objective_busd": 23.52,
+"objective_gap_pct": 0.4,
+"rep_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 55.63,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 20.27,
+"batE": 162.14,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 55.79,
+"OCGT": -0.0,
+"nuclear": 0.0,
+"batP": 20.19,
+"batE": 161.55,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -0.11,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2021,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 38.979,
+"full_objective_busd": 39.373,
+"objective_gap_pct": -1.0,
+"rep_build_gw": {
+"solar": 88.45,
+"wind": 104.34,
+"CCGT": 20.85,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 13.51,
+"batE": 108.1,
+"DR": 14.47
+},
+"full_build_gw": {
+"solar": 91.28,
+"wind": 100.14,
+"CCGT": 18.27,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 15.13,
+"batE": 121.02,
+"DR": 14.47
+},
+"new_capacity_gap_pct": 0.98,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2021,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 41.897,
+"full_objective_busd": 42.474,
+"objective_gap_pct": -1.36,
+"rep_build_gw": {
+"solar": 99.84,
+"wind": 109.89,
+"CCGT": 27.55,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 22.97,
+"batE": 183.77,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 98.52,
+"wind": 103.44,
+"CCGT": 25.63,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 24.49,
+"batE": 195.91,
+"DR": 0.0
+},
+"new_capacity_gap_pct": 3.24,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 16.36,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 1
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2023,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 20.914,
+"full_objective_busd": 21.064,
+"objective_gap_pct": -0.71,
+"rep_build_gw": {
+"solar": 25.89,
+"wind": 0.0,
+"CCGT": 50.44,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.07,
+"batE": 0.59,
+"DR": 15.19
+},
+"full_build_gw": {
+"solar": 25.89,
+"wind": 0.0,
+"CCGT": 50.59,
+"OCGT": -0.0,
+"nuclear": 0.0,
+"batP": -0.0,
+"batE": -0.0,
+"DR": 15.21
+},
+"new_capacity_gap_pct": -0.09,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2023,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 22.352,
+"full_objective_busd": 22.566,
+"objective_gap_pct": -0.95,
+"rep_build_gw": {
+"solar": 37.81,
+"wind": 0.0,
+"CCGT": 51.62,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 10.77,
+"batE": 86.15,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 39.97,
+"wind": 0.53,
+"CCGT": 51.82,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 10.63,
+"batE": 85.05,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -2.68,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 45.53,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 1
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2023,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 37.693,
+"full_objective_busd": 39.675,
+"objective_gap_pct": -4.99,
+"rep_build_gw": {
+"solar": 85.16,
+"wind": 116.23,
+"CCGT": 11.65,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 8.96,
+"batE": 71.71,
+"DR": 15.19
+},
+"full_build_gw": {
+"solar": 77.12,
+"wind": 127.93,
+"CCGT": 21.19,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 3.53,
+"batE": 28.23,
+"DR": 15.21
+},
+"new_capacity_gap_pct": -3.17,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 265.39,
+"2022": 117.39,
+"2023": 234.37,
+"2024": 0.0,
+"2025": 107.47
+},
+"years_with_shortfall": 4
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2023,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 39.968,
+"full_objective_busd": 42.261,
+"objective_gap_pct": -5.43,
+"rep_build_gw": {
+"solar": 93.09,
+"wind": 128.71,
+"CCGT": 14.9,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 17.68,
+"batE": 141.42,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 85.66,
+"wind": 134.44,
+"CCGT": 24.2,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 12.85,
+"batE": 102.76,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -1.07,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 403.49,
+"2022": 217.45,
+"2023": 308.92,
+"2024": 0.0,
+"2025": 109.73
+},
+"years_with_shortfall": 4
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2025,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 21.801,
+"full_objective_busd": 21.748,
+"objective_gap_pct": 0.24,
+"rep_build_gw": {
+"solar": 36.93,
+"wind": 0.0,
+"CCGT": 48.56,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 14.25
+},
+"full_build_gw": {
+"solar": 36.93,
+"wind": 0.0,
+"CCGT": 48.56,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 14.25
+},
+"new_capacity_gap_pct": 0.0,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 0.0,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 0
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2025,
+"carbon_price": 0,
+"carbon_basis": "direct",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 23.124,
+"full_objective_busd": 23.115,
+"objective_gap_pct": 0.04,
+"rep_build_gw": {
+"solar": 50.25,
+"wind": 0.0,
+"CCGT": 50.86,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 9.4,
+"batE": 75.21,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 50.25,
+"wind": 0.0,
+"CCGT": 51.65,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 9.03,
+"batE": 72.24,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -0.37,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 65.55,
+"2022": 0.0,
+"2023": 0.0,
+"2024": 0.0,
+"2025": 0.0
+},
+"years_with_shortfall": 1
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2025,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": true,
+"ee": true
+}
+},
+"rep_objective_busd": 42.848,
+"full_objective_busd": 42.786,
+"objective_gap_pct": 0.14,
+"rep_build_gw": {
+"solar": 79.38,
+"wind": 147.49,
+"CCGT": 14.13,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 1.04,
+"batE": 8.3,
+"DR": 14.25
+},
+"full_build_gw": {
+"solar": 87.28,
+"wind": 128.81,
+"CCGT": 17.06,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 7.6,
+"batE": 60.77,
+"DR": 14.25
+},
+"new_capacity_gap_pct": 0.51,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 232.23,
+"2022": 126.94,
+"2023": 142.95,
+"2024": 0.0,
+"2025": 131.26
+},
+"years_with_shortfall": 4
+},
+{
+"config": {
+"target_year": 2050,
+"weather_year": 2025,
+"carbon_price": 190,
+"carbon_basis": "lifecycle",
+"allow": {
+"vpp": false,
+"ee": false
+}
+},
+"rep_objective_busd": 44.959,
+"full_objective_busd": 45.218,
+"objective_gap_pct": -0.57,
+"rep_build_gw": {
+"solar": 77.44,
+"wind": 155.08,
+"CCGT": 18.98,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 8.15,
+"batE": 65.23,
+"DR": 0.0
+},
+"full_build_gw": {
+"solar": 92.12,
+"wind": 136.53,
+"CCGT": 23.91,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 13.54,
+"batE": 108.3,
+"DR": 0.0
+},
+"new_capacity_gap_pct": -2.42,
+"full_year_unserved_gwh_by_weather_year": {
+"2019": 0.0,
+"2020": 0.0,
+"2021": 306.47,
+"2022": 204.47,
+"2023": 166.91,
+"2024": 4.02,
+"2025": 113.6
+},
+"years_with_shortfall": 5
+}
+],
+"reference": [
+{
+"label": "2035 plan, moderate warming, 2025 weather",
+"params": {
+"target_year": 2035
+},
+"python_objective_busd": 10.568868037640547,
+"python_unserved_gwh": 0.0,
+"python_build": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 10384.004,
+"EE": 0.15
+}
+},
+{
+"label": "2050 plan, $190/t lifecycle carbon",
+"params": {
+"target_year": 2050,
+"carbon_price": 190,
+"carbon_basis": "lifecycle"
+},
+"python_objective_busd": 42.847675047299425,
+"python_unserved_gwh": 0.0,
+"python_build": {
+"solar": 79380.095,
+"wind": 147489.211,
+"CCGT": 14133.979,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 1037.438,
+"batE": 8299.504,
+"DR": 14254.344,
+"EE": 0.15
+}
+},
+{
+"label": "2040 plan, 2021 weather (Uri), 10 GW data centers, 30% flexible",
+"params": {
+"target_year": 2040,
+"weather_year": 2021,
+"large_load_gw": 10,
+"dc_flex_share": 0.3
+},
+"python_objective_busd": 17.733917655437068,
+"python_unserved_gwh": 0.0,
+"python_build": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 43268.98,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": -0.0,
+"DR": 12938.76,
+"EE": 0.15
+}
+},
+{
+"label": "2045 plan, high emissions, Advanced costs, no nuclear",
+"params": {
+"target_year": 2045,
+"climate": "ssp585",
+"cost_scenario": "Advanced",
+"allow": {
+"nuclear": false
+}
+},
+"python_objective_busd": 17.22227224061571,
+"python_unserved_gwh": 0.0,
+"python_build": {
+"solar": 33318.141,
+"wind": 0.0,
+"CCGT": 26416.488,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 2414.911,
+"batE": 19319.286,
+"DR": 12857.53,
+"EE": 0.15
+}
+},
+{
+"label": "Today's fleet through Uri with 30% thermal outages",
+"params": {
+"target_year": 2026,
+"weather_year": 2021,
+"mode": "dispatch",
+"days": [
+36,
+52
+],
+"thermal_outage": 0.3,
+"fixed_build": {},
+"use_reserve": false
+},
+"python_objective_busd": 5.302355917832754,
+"python_unserved_gwh": 485.6061399080454,
+"python_build": {
+"solar": 0.0,
+"wind": 0.0,
+"CCGT": 0.0,
+"OCGT": 0.0,
+"nuclear": 0.0,
+"batP": 0.0,
+"batE": 0.0,
+"DR": 0.0,
+"EE": 0.0
+}
+}
+]
+}

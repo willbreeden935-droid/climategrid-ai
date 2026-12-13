@@ -1,5 +1,5 @@
 """Data-driven imagery for the website (all from project data)."""
-import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, pandas as pd, os, glob
+import numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, pandas as pd, os
 from matplotlib.colors import LinearSegmentedColormap
 G=os.path.expanduser("~/data/gw"); S=os.path.expanduser("~/cg/site/img"); os.makedirs(S,exist_ok=True)
 h=[np.load(f"{G}/historical_tas_{y}.npz") for y in [2006,2010,2014]]; f=[np.load(f"{G}/ssp245_tas_{y}.npz") for y in [2046,2050,2054]]

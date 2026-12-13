@@ -1,5 +1,5 @@
 """Step 1: observed ERCOT daily load (EIA-930 via PUDL) + observed daily temperature (NOAA GHCN-Daily, 4 stations)."""
-import pandas as pd, numpy as np, os
+import pandas as pd, os
 D=os.path.expanduser("~/data")
 o=pd.read_parquet(f"{D}/ops.parquet",columns=['balancing_authority_code_eia','datetime_utc','demand_adjusted_mwh','demand_reported_mwh'])
 e=o[o.balancing_authority_code_eia=='ERCO'].copy()

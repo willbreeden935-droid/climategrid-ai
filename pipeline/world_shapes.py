@@ -1,5 +1,5 @@
 """Simplified country outlines (from Natural Earth via world-atlas 110m), stored inside data.json as GeoJSON."""
-import json, os, pycountry
+import json, os
 from shapely.geometry import Polygon, MultiPolygon, mapping
 topo=json.load(open(os.path.expanduser('~/npm/package/countries-110m.json')))
 sc,tr=topo['transform']['scale'],topo['transform']['translate']

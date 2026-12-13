@@ -1,5 +1,5 @@
 """Step 3: hourly solar & wind capacity factors for ERCOT = EIA-930 hourly generation / EIA-860 installed capacity (by operating month)."""
-import pandas as pd, numpy as np, os
+import pandas as pd, os
 D=os.path.expanduser("~/data")
 g=pd.read_parquet(f'{D}/gens.parquet',columns=['plant_id_eia','generator_id','balancing_authority_code_eia','report_date','fuel_type_code_pudl','technology_description','capacity_mw','generator_operating_date','generator_retirement_date','operational_status','energy_storage_capacity_mwh'])
 g['report_date']=pd.to_datetime(g.report_date)

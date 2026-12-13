@@ -1,0 +1,30 @@
+name: tests
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: pip install -r requirements-test.txt
+      - name: Lint
+        run: ruff check pipeline tests api
+      - name: Unit, model and reproducibility tests (Python vs browser solver)
+        run: python -m pytest -q
+      - name: End-to-end smoke test (all 10 pages in Chromium)
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          (cd site && python -m http.server 8765 &) && sleep 2
+          node tests/e2e_smoke.cjs
+        env:
+          BASE: http://localhost:8765
+          SHOTS: /tmp

@@ -1,7 +1,7 @@
 """Global climate-exposure layer: NEX-GDDP-CMIP6 (MPI-ESM1-2-HR, SSP2-4.5) annual-mean and summer daily-max warming by country.
 Period means use 3 sample years each (2006/2010/2014 vs 2046/2050/2054) -> interannual noise remains; documented."""
 import xarray as xr, numpy as np, subprocess, os, json
-from shapely.geometry import shape, Point
+from shapely.geometry import Point
 from shapely import prepared
 B="https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6/MPI-ESM1-2-HR"
 D=os.path.expanduser("~/data/gw"); os.makedirs(D,exist_ok=True)

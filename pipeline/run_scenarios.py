@@ -1,5 +1,5 @@
 """Step 6: scenario grid x 4 planning strategies + reliability stress test + Pareto frontiers -> out/scenarios.json"""
-import sys, os, json, itertools, numpy as np, pandas as pd
+import sys, os, json, itertools, pandas as pd
 sys.path.insert(0,os.path.dirname(__file__))
 from capacity_lp import solve
 from params import tech

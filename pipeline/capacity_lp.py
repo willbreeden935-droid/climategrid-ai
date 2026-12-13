@@ -144,6 +144,5 @@ def solve(target_year=2035, weather_year=2025, base_year_load_scale=1.0, demand_
     binding_reserve=bool(True), duals_balance_mean=float(np.mean(r.eqlin.marginals[:n])/w) if hasattr(r,'eqlin') else None,
     hourly=dict(load=(L[:].round(0)).tolist()))
 if __name__=='__main__':
-  import sys
   for s in [2,3]:
     r=solve(strategy=s); h=r.pop('hourly',None); print(json.dumps(r,indent=0)[:1500])

@@ -1,6 +1,6 @@
 """Pull NASA NEX-GDDP-CMIP6 daily tas/tasmax at the 4 ERCOT weather-station grid cells.
 Chunking is one global day per chunk, so each year-file is read in full (~250 MB) and reduced to 4 points."""
-import subprocess, fsspec, xarray as xr, pandas as pd, numpy as np, json, sys, os, concurrent.futures as cf
+import subprocess, xarray as xr, pandas as pd, os, concurrent.futures as cf
 B="https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/NEX-GDDP-CMIP6"
 PTS={"IAH":(29.98,-95.36),"DFW":(32.90,-97.02),"SAT":(29.53,-98.47),"AUS":(30.18,-97.68)}
 MODELS=["ACCESS-CM2","MPI-ESM1-2-HR","MIROC6"]

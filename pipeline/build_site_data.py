@@ -1,7 +1,7 @@
 """Collect pipeline outputs into site/data.json (what the website reads)."""
 import json, os, pandas as pd, numpy as np, datetime as dt, sys
 sys.path.insert(0,os.path.dirname(__file__))
-from params import tech, LCA_G_PER_KWH, FX, DISCOUNT
+from params import tech, FX, DISCOUNT
 D=os.path.expanduser("~/data"); OUT=os.path.expanduser("~/cg/out"); SITE=os.path.expanduser("~/cg/site"); os.makedirs(SITE,exist_ok=True)
 dm=json.load(open(f"{OUT}/demand_model.json"));
 cl=json.load(open(f"{OUT}/climate.json")); sc=json.load(open(f"{OUT}/scenarios.json"))
