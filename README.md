@@ -2,7 +2,7 @@
 
 How can electricity systems adapt to a changing climate without building more expensive, carbon-intensive infrastructure than they need?
 
-ClimateGrid AI is a working prototype that (1) learns how weather drives electricity demand from real hourly grid data, (2) projects that demand under NASA CMIP6 climate scenarios, (3) optimizes a power system with the HiGHS solver to meet it at least cost, and (4) reports cost, lifecycle carbon and reliability. Since v0.3 every optimization runs live in the browser with your own assumptions. The detailed case study is the Texas (ERCOT) grid; a global screening layer covers 200+ countries.
+ClimateGrid AI is a working prototype that (1) learns how weather drives electricity demand from real hourly grid data, (2) projects that demand under NASA CMIP6 climate scenarios, (3) optimizes a power system with the HiGHS solver to meet it at least cost, and (4) reports cost, lifecycle carbon and reliability. Since v0.3 every optimization runs live in the browser with your own assumptions. Since v0.4 it covers every grid region of the contiguous US (the 13 EIA-930 regions) and the Lower 48 as a whole; pick a region from the menu or the map. A global screening layer covers 200+ countries. Data pipeline: `pipeline/nation/` (see docs/DATA_CATALOG.md). The older Texas-only scripts in `pipeline/` are kept for reference.
 
 **Website:** https://willbreeden935-droid.github.io/climategrid-ai/ (installable as an app from Chrome or Edge: install icon in the address bar; on iPhone: Share → Add to Home Screen).
 

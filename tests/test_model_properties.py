@@ -1,7 +1,7 @@
 """Behavioural checks of the optimizer (Python reference model)."""
 import pytest
-from opt_core import load_data, solve
-D = load_data()
+from opt_core import REGIONS, load_data, regional_defaults, solve
+D = load_data('TEX')
 
 
 @pytest.fixture(scope='module')
@@ -37,3 +37,26 @@ def test_flexibility_does_not_raise_cost(base):
 def test_rep_days_close_to_full_year(base):
     full = solve(D, dict(target_year=2040, mode='full'))
     assert abs(base['objective_busd'] / full['objective_busd'] - 1) < 0.08
+
+
+@pytest.mark.parametrize('region', REGIONS)
+def test_every_region_default_plan_is_reliable_in_its_own_weather_year(region):
+    d = load_data(region)
+    r = solve(d, dict(regional_defaults(d), target_year=2035))
+    assert r['status'] == 'optimal' and r['unserved_gwh'] < 0.5
+
+
+def test_imports_lower_cost_when_allowed():
+    d = load_data('CAL')
+    p = dict(regional_defaults(d), target_year=2035)
+    on = solve(d, p)
+    off = solve(d, dict(p, allow=dict(imports=False)))
+    assert on['objective_busd'] <= off['objective_busd'] + 1e-6
+    assert on['gen_twh']['im'] > 0
+
+
+def test_hydro_within_daily_observed_energy():
+    d = load_data('NW')
+    r = solve(d, dict(regional_defaults(d), target_year=2035, mode='full'))
+    obs = sum(d['series']['2025']['hydro']) * 3 / 1e6
+    assert 0 < r['gen_twh']['hy'] <= obs + 1e-6

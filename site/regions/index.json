@@ -1,0 +1,144 @@
+{
+ "regions": [
+  {
+   "region": "CAL",
+   "name": "California",
+   "peak_gw": 53.7,
+   "twh": 272.9,
+   "import_cap_gw": 11.5,
+   "gas": 4.43,
+   "dm": 3.2160163812340636,
+   "dm_a": 5.57624375718024
+  },
+  {
+   "region": "CAR",
+   "name": "Carolinas",
+   "peak_gw": 46.2,
+   "twh": 230.2,
+   "import_cap_gw": 2.2,
+   "gas": 5.18,
+   "dm": 3.3982750595461275,
+   "dm_a": 10.682862393130424
+  },
+  {
+   "region": "CENT",
+   "name": "Central",
+   "peak_gw": 54.4,
+   "twh": 299.7,
+   "import_cap_gw": 1.3,
+   "gas": 3.1,
+   "dm": 3.269097808115926,
+   "dm_a": 7.543637960541842
+  },
+  {
+   "region": "FLA",
+   "name": "Florida",
+   "peak_gw": 54.4,
+   "twh": 267.8,
+   "import_cap_gw": 2.3,
+   "gas": 4.83,
+   "dm": 3.287703606298619,
+   "dm_a": 8.026463238953676
+  },
+  {
+   "region": "MIDA",
+   "name": "Mid-Atlantic",
+   "peak_gw": 158.8,
+   "twh": 843.2,
+   "import_cap_gw": 0.5,
+   "gas": 3.61,
+   "dm": 2.5733308935617876,
+   "dm_a": 7.123433628896887
+  },
+  {
+   "region": "MIDW",
+   "name": "Midwest",
+   "peak_gw": 131.6,
+   "twh": 724.9,
+   "import_cap_gw": 9.4,
+   "gas": 3.7,
+   "dm": 2.3964003316657654,
+   "dm_a": 6.4059755069936095
+  },
+  {
+   "region": "NE",
+   "name": "New England",
+   "peak_gw": 25.6,
+   "twh": 115.3,
+   "import_cap_gw": 3.9,
+   "gas": 6.24,
+   "dm": 2.541278948023475,
+   "dm_a": 6.772926694651066
+  },
+  {
+   "region": "NY",
+   "name": "New York",
+   "peak_gw": 31.4,
+   "twh": 151.6,
+   "import_cap_gw": 5.1,
+   "gas": 4.37,
+   "dm": 2.235286063393175,
+   "dm_a": 6.128216179473551
+  },
+  {
+   "region": "NW",
+   "name": "Northwest",
+   "peak_gw": 63.6,
+   "twh": 373.2,
+   "import_cap_gw": 2.1,
+   "gas": 3.16,
+   "dm": 2.3175718730430592,
+   "dm_a": 4.813475237681892
+  },
+  {
+   "region": "SE",
+   "name": "Southeast",
+   "peak_gw": 46.1,
+   "twh": 241.4,
+   "import_cap_gw": 1.3,
+   "gas": 4.2,
+   "dm": 3.994284568260616,
+   "dm_a": 9.318565061552153
+  },
+  {
+   "region": "SW",
+   "name": "Southwest",
+   "peak_gw": 26.9,
+   "twh": 122.5,
+   "import_cap_gw": 1.9,
+   "gas": 2.64,
+   "dm": 3.9895916824385464,
+   "dm_a": 7.067339735599959
+  },
+  {
+   "region": "TEN",
+   "name": "Tennessee",
+   "peak_gw": 34.7,
+   "twh": 170.7,
+   "import_cap_gw": 3.5,
+   "gas": 3.83,
+   "dm": 3.381329868646509,
+   "dm_a": 10.054096033509516
+  },
+  {
+   "region": "TEX",
+   "name": "Texas",
+   "peak_gw": 83.4,
+   "twh": 488.0,
+   "import_cap_gw": 0.9,
+   "gas": 3.16,
+   "dm": 3.2459590845218953,
+   "dm_a": 8.061130411424596
+  },
+  {
+   "region": "US48",
+   "name": "Lower 48 (all 13 regions)",
+   "peak_gw": 758.8,
+   "twh": 4301.3,
+   "import_cap_gw": 10.2,
+   "gas": 3.91,
+   "dm": 1.7127602053130284,
+   "dm_a": 4.820954578812369
+  }
+ ]
+}

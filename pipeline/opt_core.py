@@ -1,10 +1,10 @@
-"""Python reference implementation of the ClimateGrid ERCOT capacity-expansion / dispatch LP.
+"""Python reference implementation of the ClimateGrid regional capacity-expansion / dispatch LP.
 
 Written separately from the browser model (site/opt-core.js) from the same specification (docs/RESEARCH_METHODOLOGY.md, section 3),
 so the two can check each other: tests/test_reproducibility.py solves identical inputs with both and compares
 objective value, new builds and unserved energy. Solver: HiGHS through scipy.optimize.linprog(method='highs').
 
-Usage:  python pipeline/opt_core.py '{"target_year": 2050}'
+Usage:  python pipeline/opt_core.py '{"region": "MIDA", "target_year": 2050}'
 """
 import json, os, sys, time
 import numpy as np, scipy.sparse as sp
@@ -12,25 +12,34 @@ from scipy.optimize import linprog
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STEP, SPD = 3, 8
-GEN = ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'ch', 'dis', 'soc', 'drd', 'dru', 'dc', 'u']
+GEN = ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'hy', 'im', 'ch', 'dis', 'soc', 'drd', 'dru', 'dc', 'u']
 BUILD = ['solar', 'wind', 'CCGT', 'OCGT', 'nuclear', 'batP', 'batE', 'DR', 'EE']
 LIFE = dict(solar=30, wind=30, CCGT=30, OCGT=30, nuclear=60, bat=15)
 EF_GAS, EF_COAL, EF_GAS_UP = 0.05306, 0.0972, 0.0253          # t CO2e / MMBtu
-LCA = dict(solar=0.048, wind=0.011, nuclear=0.012)              # t CO2e / MWh
+LCA = dict(solar=0.048, wind=0.011, nuclear=0.012, hydro=0.024)              # t CO2e / MWh
 BAT_EMB = 90.0                                                  # t CO2e per MWh of battery energy capacity
 RTE, AV_TH, AV_NU = 0.85, 0.95, 0.92
 DEFAULTS = dict(mode='plan', target_year=2035, weather_year=2025, climate='ssp245', extra_dT=0.0, growth=0.02,
                 large_load_gw=0.0, dc_flex_share=0.0, dc_flex_hours=4.0, dc_curtail_cost=300.0,
                 cost_scenario='Moderate', gas_price=3.15, coal_price=1.93, carbon_price=0.0, carbon_basis='direct',
                 discount=0.07, voll=10000.0, reserve_margin=0.15, use_reserve=True,
-                allow=dict(solar=True, wind=True, CCGT=True, OCGT=True, nuclear=True, battery=True, vpp=True, ee=True),
+                allow=dict(solar=True, wind=True, CCGT=True, OCGT=True, nuclear=True, battery=True, vpp=True, ee=True, imports=True),
+                import_price=60.0, import_ef=0.37, import_share=1.0,
                 nuclear_earliest=2035, vpp_max_share=0.10, vpp_hours=4.0, vpp_rebound=0.10, vpp_availability=0.85,
                 vpp_cost_kw_yr=45.0, ee_max=0.15, ee_cost_mwh=50.0, pv_temp_coeff=0.004, thermal_derate_per_c=0.007,
                 thermal_outage=0.0, wind_mult=1.0, solar_mult=1.0, days=None, fixed_build=None)
 
 
-def load_data(path=os.path.join(HERE, '..', 'site', 'opt.json')):
-    return json.load(open(path))
+REGIONS = ['CAL', 'CAR', 'CENT', 'FLA', 'MIDA', 'MIDW', 'NE', 'NY', 'NW', 'SE', 'SW', 'TEN', 'TEX', 'US48']
+
+
+def load_data(region='TEX'):
+    return json.load(open(os.path.join(HERE, '..', 'site', 'regions', f'{region}.json')))
+
+
+def regional_defaults(data):
+    """the page's default fuel prices for a region (EIA-923 2025 delivered cost)"""
+    return dict(gas_price=data['defaults']['gas_usd_mmbtu'], coal_price=data['defaults']['coal_usd_mmbtu'])
 
 
 def crf(r, n):
@@ -68,7 +77,8 @@ def economics(data, p):
          'ccO': (2.0 + g * hr['CCGT'], *gas(hr['CCGT'])), 'ccN': (T['CCGT']['vom'] + g * T['CCGT']['hr'], *gas(T['CCGT']['hr'])),
          'gtO': (7.0 + g * hr['OCGT'], *gas(hr['OCGT'])), 'gtN': (T['OCGT']['vom'] + g * T['OCGT']['hr'], *gas(T['OCGT']['hr'])),
          'nu': (T['nuclear']['vom'], 0, LCA['nuclear']), 'co': (4.5 + p['coal_price'] * hr['coal'], EF_COAL * hr['coal'], EF_COAL * hr['coal']),
-         'st': (4.0 + g * hr['gas_steam'], *gas(hr['gas_steam'])), 'ch': (0, 0, 0), 'dis': (0.5, 0, 0), 'soc': (0, 0, 0),
+         'st': (4.0 + g * hr['gas_steam'], *gas(hr['gas_steam'])),
+         'hy': (0, 0, LCA['hydro']), 'im': (p['import_price'], p['import_ef'], p['import_ef']), 'ch': (0, 0, 0), 'dis': (0.5, 0, 0), 'soc': (0, 0, 0),
          'drd': (0, 0, 0), 'dru': (0, 0, 0), 'dc': (p['dc_curtail_cost'], 0, 0), 'u': (p['voll'], 0, 0)}
     return T, V
 
@@ -97,12 +107,14 @@ def inputs(data, p):
     cfW = np.minimum(1, np.array(S['wind'])[src] / 1000 * p['wind_mult'])
     avTh = AV_TH * (1 - p['thermal_derate_per_c'] * dpos) * (1 - p['thermal_outage'])
     F = data['fleet'][str(min(max(p['target_year'], 2026), 2060))]
-    return dict(days=days, w=rep(wts), wts=wts, n=len(src), L=L, WS=WS, cfS=cfS, cfW=cfW, avTh=avTh, F=F, chrono=chrono)
+    OT = np.array(S['other'], float)[src] if 'other' in S else np.zeros(len(src))
+    HY = np.array(S['hydro'], float)[src] if 'hydro' in S else np.zeros(len(src))
+    return dict(days=days, w=rep(wts), wts=wts, n=len(src), L=L, OT=OT, HY=HY, WS=WS, cfS=cfS, cfW=cfW, avTh=avTh, F=F, chrono=chrono)
 
 
 def solve(data, pin):
     p = params(pin); I = inputs(data, p); T, V = economics(data, p)
-    n, L, WS, cfS, cfW, avTh, w, F = (I[k] for k in ['n', 'L', 'WS', 'cfS', 'cfW', 'avTh', 'w', 'F'])
+    n, L, WS, cfS, cfW, avTh, w, F, OT, HY = (I[k] for k in ['n', 'L', 'WS', 'cfS', 'cfW', 'avTh', 'w', 'F', 'OT', 'HY'])
     NB, K = len(BUILD), len(GEN)
     nv = NB + n * K
     b = {k: i for i, k in enumerate(BUILD)}
@@ -125,6 +137,8 @@ def solve(data, pin):
     for v in GEN: c[x(v)] = w * STEP * (V[v][0] + p['carbon_price'] * V[v][ei])
     up[x('ccO')] = F['CCGT'] * avTh; up[x('gtO')] = F['OCGT'] * avTh; up[x('co')] = F['coal'] * avTh; up[x('st')] = F['gas_steam'] * avTh
     up[x('dc')] = p['large_load_gw'] * 1000 * p['dc_flex_share']
+    up[x('hy')] = F.get('hydro', 0.0)
+    up[x('im')] = data.get('import_cap_mw', 0.0) * p['import_share'] if al['imports'] else 0.0
 
     Aub, bub, Aeq, beq = [], [], [], []           # lists of (rows, cols, vals) blocks
     t = np.arange(n); one = np.ones(n)
@@ -136,8 +150,8 @@ def solve(data, pin):
         store.append((np.concatenate(rows), np.concatenate(cols), np.concatenate(vals))); rhs.append(np.asarray(b_, float))
     BN = lambda k: np.full(n, b[k])
     # energy balance
-    block(Aeq, beq, [(x(v), one) for v in ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'dis', 'drd', 'dc', 'u']] +
-          [(x('ch'), -one), (x('dru'), -one), (BN('EE'), WS)], L)
+    block(Aeq, beq, [(x(v), one) for v in ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'hy', 'im', 'dis', 'drd', 'dc', 'u']] +
+          [(x('ch'), -one), (x('dru'), -one), (BN('EE'), WS)], L - OT)
     block(Aub, bub, [(x('s'), one), (BN('solar'), -cfS)], F['solar'] * cfS)
     block(Aub, bub, [(x('wi'), one), (BN('wind'), -cfW)], F['wind'] * cfW)
     block(Aub, bub, [(x('ccN'), one), (BN('CCGT'), -avTh)], np.zeros(n))
@@ -162,6 +176,7 @@ def solve(data, pin):
     block(Aub, bub, [(x('drd')[dd * SPD + h], STEP * np.ones(nd)) for h in range(SPD)] + [(np.full(nd, b['DR']), -p['vpp_hours'] * np.ones(nd))], np.zeros(nd))
     block(Aub, bub, [(x('dc')[dd * SPD + h], STEP * np.ones(nd)) for h in range(SPD)],
           np.full(nd, p['dc_flex_hours'] * p['large_load_gw'] * 1000 * p['dc_flex_share']))
+    block(Aub, bub, [(x('hy')[dd * SPD + h], np.ones(nd)) for h in range(SPD)], HY.reshape(nd, SPD).sum(1))   # hydro within the day's observed energy
     # battery duration 1-8 h for new builds
     block(Aub, bub, [(np.array([b['batP']]), np.array([1.0])), (np.array([b['batE']]), np.array([-1.0]))], [0.0])
     block(Aub, bub, [(np.array([b['batE']]), np.array([1.0])), (np.array([b['batP']]), np.array([-8.0]))], [0.0])
@@ -172,7 +187,7 @@ def solve(data, pin):
         top = np.array(sorted(set(np.argsort(-L, kind='stable')[:k]) | set(np.argsort(-net, kind='stable')[:k])))
         rm = 1 + p['reserve_margin']
         firm = ((F['CCGT'] + F['OCGT'] + F['coal'] + F['gas_steam']) * avTh[top] + F['nuclear'] * av_nu + F['solar'] * cfS[top] + F['wind'] * cfW[top]
-                + 0.25 * F['bat_E'] + p['large_load_gw'] * 1000 * p['dc_flex_share'])
+                + 0.25 * F['bat_E'] + HY[top] + OT[top] + p['large_load_gw'] * 1000 * p['dc_flex_share'])
         m = len(top); full = lambda k_: np.full(m, b[k_])
         # written as  -(firm new) <= firm_existing - rm*L
         block(Aub, bub, [(full('CCGT'), -avTh[top]), (full('OCGT'), -avTh[top]), (full('nuclear'), -av_nu * np.ones(m)), (full('solar'), -cfS[top]),
@@ -196,8 +211,10 @@ def solve(data, pin):
     return dict(status='optimal', solve_s=round(time.time() - t0, 2), objective_busd=res.fun / 1e9, build=N, capex_busd=capex / 1e9,
                 unserved_gwh=ue * scale / 1000, peak_gw=float(L.max() / 1000), energy_twh=float((L * ww).sum() * scale / 1e6),
                 rows=A1.shape[0] + A2.shape[0], cols=nv,
-                gen_twh={v: float((G[v] * ww).sum() * scale / 1e6) for v in ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'dis']})
+                gen_twh={v: float((G[v] * ww).sum() * scale / 1e6) for v in ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'hy', 'im', 'dis']})
 
 
 if __name__ == '__main__':
-    print(json.dumps(solve(load_data(), json.loads(sys.argv[1] if len(sys.argv) > 1 else '{}')), indent=1))
+    q = json.loads(sys.argv[1] if len(sys.argv) > 1 else '{}')
+    d = load_data(q.get('region', 'TEX'))
+    print(json.dumps(solve(d, dict(regional_defaults(d), **q)), indent=1))

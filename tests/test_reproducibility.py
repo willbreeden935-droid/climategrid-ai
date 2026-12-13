@@ -4,12 +4,19 @@ import pytest
 from opt_core import load_data, solve
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REF = json.load(open(os.path.join(ROOT, 'site', 'validation.json')))['reference']
-D = load_data()
+DATA = {}
+
+
+def data_for(case):
+    reg = case['params'].get('region', 'TEX')
+    if reg not in DATA:
+        DATA[reg] = load_data(reg)
+    return DATA[reg]
 
 
 @pytest.mark.parametrize('case', REF, ids=[c['label'] for c in REF])
 def test_python_matches_stored_reference(case):
-    r = solve(D, case['params'])
+    r = solve(data_for(case), case['params'])
     assert r['objective_busd'] == pytest.approx(case['python_objective_busd'], rel=1e-6)
 
 

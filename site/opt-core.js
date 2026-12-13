@@ -1,4 +1,4 @@
-/* ClimateGrid AI: ERCOT capacity-expansion and dispatch linear program.
+/* ClimateGrid AI: regional capacity-expansion and dispatch linear program.
  * One formulation, used three ways:
  *   mode "plan"     : choose new builds + dispatch on representative days (k-means medoids + forced extreme days), weighted to a year
  *   mode "full"     : choose new builds + dispatch on all 365 days, chronological (validation run)
@@ -8,13 +8,13 @@
 (function (root) {
   'use strict';
   const STEP = 3, SPD = 8;
-  const GEN = ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'ch', 'dis', 'soc', 'drd', 'dru', 'dc', 'u'];
+  const GEN = ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'hy', 'im', 'ch', 'dis', 'soc', 'drd', 'dru', 'dc', 'u'];
   const K = GEN.length;
   const BUILD = ['solar', 'wind', 'CCGT', 'OCGT', 'nuclear', 'batP', 'batE', 'DR', 'EE'];
   const NB = BUILD.length;
   const LIFE = { solar: 30, wind: 30, CCGT: 30, OCGT: 30, nuclear: 60, bat: 15 };
   const EF = { gas: 0.05306, coal: 0.0972, gas_up: 0.0253 };          // t CO2e per MMBtu: EPA 40 CFR 98 Table C-1; gas upstream derived from IPCC AR5
-  const LCA = { solar: 0.048, wind: 0.011, nuclear: 0.012 };           // t CO2e per MWh, IPCC AR5 WGIII Annex III medians
+  const LCA = { solar: 0.048, wind: 0.011, nuclear: 0.012, hydro: 0.024 };  // t CO2e per MWh, IPCC AR5 WGIII Annex III medians
   const BAT_EMB_T_PER_MWH = 90;                                        // Kallitsis et al. 2024 midpoint (60-120 kg/kWh)
   const RTE = 0.85, AV_TH = 0.95, AV_NU = 0.92;
 
@@ -23,7 +23,8 @@
     growth: 0.02, large_load_gw: 0, dc_flex_share: 0, dc_flex_hours: 4, dc_curtail_cost: 300,
     cost_scenario: 'Moderate', gas_price: 3.15, coal_price: 1.93, carbon_price: 0, carbon_basis: 'direct',
     discount: 0.07, voll: 10000, reserve_margin: 0.15, use_reserve: true,
-    allow: { solar: true, wind: true, CCGT: true, OCGT: true, nuclear: true, battery: true, vpp: true, ee: true },
+    allow: { solar: true, wind: true, CCGT: true, OCGT: true, nuclear: true, battery: true, vpp: true, ee: true, imports: true },
+    import_price: 60, import_ef: 0.37, import_share: 1,   // imports: $/MWh and t CO2e/MWh are assumptions; cap = observed 99th-percentile net import x share
     nuclear_earliest: 2035,
     vpp_max_share: 0.10, vpp_hours: 4, vpp_rebound: 0.10, vpp_availability: 0.85, vpp_cost_kw_yr: 45,
     ee_max: 0.15, ee_cost_mwh: 50,
@@ -64,6 +65,7 @@
       nu: { c: T.nuclear.vom, d: 0, l: LCA.nuclear },
       co: { c: 4.5 + p.coal_price * hr.coal, d: EF.coal * hr.coal, l: EF.coal * hr.coal },
       st: { c: 4.0 + g * hr.gas_steam, d: EF.gas * hr.gas_steam, l: (EF.gas + EF.gas_up) * hr.gas_steam },
+      hy: { c: 0, d: 0, l: LCA.hydro }, im: { c: p.import_price, d: p.import_ef, l: p.import_ef },
       ch: { c: 0, d: 0, l: 0 }, dis: { c: 0.5, d: 0, l: 0 }, soc: { c: 0, d: 0, l: 0 },
       drd: { c: 0, d: 0, l: 0 }, dru: { c: 0, d: 0, l: 0 }, dc: { c: p.dc_curtail_cost, d: 0, l: 0 }, u: { c: p.voll, d: 0, l: 0 },
     };
@@ -86,7 +88,7 @@
     // weather-sensitive load base (10th percentile of the whole weather year, before large loads)
     const allL = S.load.slice().sort((a, b) => a - b); const base = allL[Math.floor(allL.length * 0.1)] * lvl;
     const n = dayList.length * SPD;
-    const L = new Float64Array(n), WS = new Float64Array(n), cfS = new Float64Array(n), cfW = new Float64Array(n), avTh = new Float64Array(n), w = new Float64Array(n), dayOf = new Int32Array(n), dT = new Float64Array(n);
+    const OT = new Float64Array(n), HY = new Float64Array(n), L = new Float64Array(n), WS = new Float64Array(n), cfS = new Float64Array(n), cfW = new Float64Array(n), avTh = new Float64Array(n), w = new Float64Array(n), dayOf = new Int32Array(n), dT = new Float64Array(n);
     const ll = p.large_load_gw * 1000;
     dayList.forEach((d, i) => {
       const dt = dTm[S.month[d] - 1] + p.extra_dT;
@@ -95,6 +97,7 @@
         const t = i * SPD + h, src = d * SPD + h;
         const lb = S.load[src] * lvl * ratio;
         L[t] = lb + ll; WS[t] = Math.max(lb - base, 0);
+        OT[t] = S.other ? S.other[src] : 0; HY[t] = S.hydro ? S.hydro[src] : 0;
         cfS[t] = Math.max(0, S.solar[src] / 1000 * p.solar_mult * (1 - p.pv_temp_coeff * Math.max(dt, 0)));
         cfW[t] = Math.min(1, S.wind[src] / 1000 * p.wind_mult);
         avTh[t] = AV_TH * (1 - p.thermal_derate_per_c * Math.max(dt, 0)) * (1 - p.thermal_outage);
@@ -102,13 +105,13 @@
       }
     });
     const F = data.fleet[String(Math.min(Math.max(p.target_year, 2026), 2060))];
-    return { dayList, weights, blocks, n, L, WS, cfS, cfW, avTh, w, dayOf, dT, F, lvl, base, dTm };
+    return { dayList, weights, blocks, n, L, OT, HY, WS, cfS, cfW, avTh, w, dayOf, dT, F, lvl, base, dTm };
   }
 
   // ---------- build the LP (CSR) ----------
   function build(data, pin) {
     const p = merge(pin), I = inputs(data, p), { T, V } = techs(data, p);
-    const { n, L, WS, cfS, cfW, avTh, w, F } = I;
+    const { n, L, OT, HY, WS, cfS, cfW, avTh, w, F } = I;
     const ncol = NB + n * K;
     const cost = new Float64Array(ncol), lo = new Float64Array(ncol), up = new Float64Array(ncol).fill(Infinity);
     const B = k => BUILD.indexOf(k), X = (t, v) => NB + t * K + GEN.indexOf(v);
@@ -136,6 +139,8 @@
       up[X(t, 'ccO')] = F.CCGT * avTh[t]; up[X(t, 'gtO')] = F.OCGT * avTh[t];
       up[X(t, 'co')] = F.coal * avTh[t]; up[X(t, 'st')] = F.gas_steam * avTh[t];
       up[X(t, 'dc')] = p.large_load_gw * 1000 * p.dc_flex_share;
+      up[X(t, 'hy')] = F.hydro || 0;
+      up[X(t, 'im')] = A.imports ? (data.import_cap_mw || 0) * p.import_share : 0;
     }
     // rows (CSR)
     const starts = [0], idx = [], val = [], rlo = [], rup = [], rname = [];
@@ -145,7 +150,7 @@
     for (let t = 0; t < n; t++) {
       balRow.push(rlo.length);
       row([[X(t, 's'), 1], [X(t, 'wi'), 1], [X(t, 'ccO'), 1], [X(t, 'ccN'), 1], [X(t, 'gtO'), 1], [X(t, 'gtN'), 1], [X(t, 'nu'), 1], [X(t, 'co'), 1], [X(t, 'st'), 1],
-        [X(t, 'dis'), 1], [X(t, 'ch'), -1], [X(t, 'drd'), 1], [X(t, 'dru'), -1], [X(t, 'dc'), 1], [X(t, 'u'), 1], [B('EE'), WS[t]]], L[t], L[t], 'bal');
+        [X(t, 'hy'), 1], [X(t, 'im'), 1], [X(t, 'dis'), 1], [X(t, 'ch'), -1], [X(t, 'drd'), 1], [X(t, 'dru'), -1], [X(t, 'dc'), 1], [X(t, 'u'), 1], [B('EE'), WS[t]]], L[t] - OT[t], L[t] - OT[t], 'bal');
       row([[X(t, 's'), 1], [B('solar'), -cfS[t]]], -Infinity, F.solar * cfS[t], 'solar');
       row([[X(t, 'wi'), 1], [B('wind'), -cfW[t]]], -Infinity, F.wind * cfW[t], 'wind');
       row([[X(t, 'ccN'), 1], [B('CCGT'), -avTh[t]]], -Infinity, 0, 'ccN');
@@ -170,6 +175,7 @@
       row(ts.map(t => [X(t, 'dru'), 1]).concat(ts.map(t => [X(t, 'drd'), -(1 + p.vpp_rebound)])), 0, 0, 'drE');
       row(ts.map(t => [X(t, 'drd'), STEP]).concat([[B('DR'), -p.vpp_hours]]), -Infinity, 0, 'drH');
       row(ts.map(t => [X(t, 'dc'), STEP]), -Infinity, p.dc_flex_hours * p.large_load_gw * 1000 * p.dc_flex_share, 'dcH');
+      row(ts.map(t => [X(t, 'hy'), 1]), -Infinity, ts.reduce((a, t) => a + HY[t], 0), 'hyE');   // conventional hydro: within the day's observed energy
     }
     // new batteries: 1 to 8 hours
     row([[B('batP'), 1], [B('batE'), -1]], -Infinity, 0, 'dur1');
@@ -182,7 +188,7 @@
       const kTop = p.mode === 'plan' ? 12 : 60;
       resSteps = [...new Set(ord(L).slice(0, kTop).concat(ord(net).slice(0, kTop)))].sort((a, b) => a - b);
       for (const t of resSteps) {
-        const firm = (F.CCGT + F.OCGT + F.coal + F.gas_steam) * avTh[t] + F.nuclear * avNu + F.solar * cfS[t] + F.wind * cfW[t] + 0.25 * F.bat_E
+        const firm = (F.CCGT + F.OCGT + F.coal + F.gas_steam) * avTh[t] + F.nuclear * avNu + F.solar * cfS[t] + F.wind * cfW[t] + 0.25 * F.bat_E + HY[t] + OT[t]
           + p.large_load_gw * 1000 * p.dc_flex_share;
         const rm = 1 + p.reserve_margin;
         row([[B('CCGT'), avTh[t]], [B('OCGT'), avTh[t]], [B('nuclear'), avNu], [B('solar'), cfS[t]], [B('wind'), cfW[t]], [B('batE'), 0.25],
@@ -197,11 +203,11 @@
 
   // ---------- read results ----------
   function summarize(ctx, x, dual, objective) {
-    const { p, I, T, V, X, B, balRow } = ctx, { n, L, WS, cfS, cfW, w, F } = I;
+    const { p, I, T, V, X, B, balRow } = ctx, { n, L, OT, WS, cfS, cfW, w, F } = I;
     const sumW = I.weights.reduce((a, b) => a + b, 0), ann = 365 / sumW;   // dispatch windows are not annualized unless asked
     const N = {}; for (const k of BUILD) N[k] = x[B(k)];
     const gen = {}; for (const v of GEN) gen[v] = 0;
-    let curt = 0, direct = 0, life = 0, ue = 0, ueHours = 0, maxShort = 0, varCost = 0, fuel = 0, carbonCost = 0, eeE = 0;
+    let curt = 0, direct = 0, life = 0, ue = 0, ueHours = 0, maxShort = 0, varCost = 0, fuel = 0, carbonCost = 0, eeE = 0, otE = 0;
     const shortDays = new Set();
     const em = p.carbon_basis === 'lifecycle' ? 'l' : 'd';
     for (let t = 0; t < n; t++) {
@@ -209,7 +215,7 @@
       for (const v of GEN) { const q = x[X(t, v)]; gen[v] += q * ww; if (v !== 'u' && v !== 'soc') { direct += q * ww * V[v].d; life += q * ww * V[v].l; varCost += q * ww * V[v].c; carbonCost += q * ww * p.carbon_price * V[v][em]; } }
       curt += ((F.solar + N.solar) * cfS[t] - x[X(t, 's')] + (F.wind + N.wind) * cfW[t] - x[X(t, 'wi')]) * ww;
       const u = x[X(t, 'u')]; if (u > 1) { ue += u * ww; ueHours += STEP * w[t]; maxShort = Math.max(maxShort, u); shortDays.add(I.dayOf[t]); }
-      eeE += N.EE * WS[t] * ww;
+      eeE += N.EE * WS[t] * ww; otE += OT[t] * ww;
     }
     life += N.batE * BAT_EMB_T_PER_MWH / LIFE.bat / ann;
     const fixedNew = ['solar', 'wind', 'CCGT', 'OCGT', 'nuclear', 'batP', 'batE'].reduce((a, k) => a + N[k] * T[k].fixed, 0) + N.DR * p.vpp_cost_kw_yr * 1000;
@@ -227,7 +233,7 @@
       peak_gw: peak / 1000, energy_twh: TWh(L.reduce((a, v, t) => a + v * w[t] * STEP, 0)),
       existing_mw: F, new_mw: { solar: N.solar, wind: N.wind, CCGT: N.CCGT, OCGT: N.OCGT, nuclear: N.nuclear, battery_mw: N.batP, battery_mwh: N.batE, vpp: N.DR },
       ee_share: N.EE, ee_twh: TWh(eeE),
-      gen_twh: { solar: TWh(gen.s), wind: TWh(gen.wi), gas_cc: TWh(gen.ccO + gen.ccN), gas_peaker: TWh(gen.gtO + gen.gtN), gas_steam: TWh(gen.st), coal: TWh(gen.co), nuclear: TWh(gen.nu), battery_out: TWh(gen.dis), flexible_demand: TWh(gen.drd), datacenter_curtailed: TWh(gen.dc) },
+      gen_twh: { solar: TWh(gen.s), wind: TWh(gen.wi), gas_cc: TWh(gen.ccO + gen.ccN), gas_peaker: TWh(gen.gtO + gen.gtN), gas_steam: TWh(gen.st), coal: TWh(gen.co), nuclear: TWh(gen.nu), hydro: TWh(gen.hy), imports: TWh(gen.im), other_fixed: TWh(otE), battery_out: TWh(gen.dis), flexible_demand: TWh(gen.drd), datacenter_curtailed: TWh(gen.dc) },
       curtail_twh: TWh(curt),
       capex_busd: capex / 1e9,
       cost_busd: { new_fixed: fixedNew / 1e9, efficiency: eeCost / 1e9, operating: varCost * scale / 1e9, unserved_penalty: voll * scale / 1e9, carbon_charge: carbonCost * scale / 1e9,
@@ -241,8 +247,9 @@
   }
   function series(ctx, x) {        // per-step dispatch for charts
     const { I, X } = ctx, out = { load: Array.from(I.L), dT: Array.from(I.dT) };
-    for (const v of ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'dis', 'ch', 'drd', 'dru', 'dc', 'u']) out[v] = Array.from({ length: I.n }, (_, t) => x[X(t, v)]);
+    for (const v of ['s', 'wi', 'ccO', 'ccN', 'gtO', 'gtN', 'nu', 'co', 'st', 'hy', 'im', 'dis', 'ch', 'drd', 'dru', 'dc', 'u']) out[v] = Array.from({ length: I.n }, (_, t) => x[X(t, v)]);
     out.ee = Array.from(I.WS, v => v * x[ctx.B('EE')]);
+    out.ot = Array.from(I.OT);
     return out;
   }
   function solveWith(highs, data, p) {
